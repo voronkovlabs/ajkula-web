@@ -1,0 +1,487 @@
+{
+  "id": "k30",
+  "title": "Bilo, bili, bile, bila",
+  "exercises": [
+    {
+      "id": "k30e01",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "ono",
+      "hint": "ono — оно",
+      "options": [
+        "оно",
+        "она",
+        "он"
+      ],
+      "answer": "оно",
+      "explanation": "ono — «оно». Про него — bilo: ono je bilo. Средний род: drvo, sunce, pivo, prase, mače.",
+      "example": "Ono je malo. — Оно маленькое."
+    },
+    {
+      "id": "k30e02",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Ono je bilo malo i roze.",
+      "hint": "Ono je bilo malo i roze. — Оно было маленьким и розовым.",
+      "options": [
+        "Оно было маленьким и розовым.",
+        "Она была маленькой и розовой.",
+        "Он был маленьким и розовым."
+      ],
+      "answer": "Оно было маленьким и розовым.",
+      "explanation": "ono — «оно». Про него — bilo: ono je bilo. Средний род: drvo, sunce, pivo, prase, mače."
+    },
+    {
+      "id": "k30e03",
+      "type": "choice",
+      "prompt": "Оно было большим и зелёным. — Ono je ___ veliko i zeleno.",
+      "options": [
+        "bilo",
+        "bio",
+        "bila"
+      ],
+      "answer": "bilo",
+      "explanation": "ono — «оно». Про него — bilo: ono je bilo. Средний род: drvo, sunce, pivo, prase, mače.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e04",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "я был",
+          "me": "ja sam bio"
+        },
+        {
+          "ru": "я была",
+          "me": "ja sam bila"
+        },
+        {
+          "ru": "ты был",
+          "me": "ti si bio"
+        },
+        {
+          "ru": "он был",
+          "me": "on je bio"
+        },
+        {
+          "ru": "она была",
+          "me": "ona je bila"
+        },
+        {
+          "ru": "оно было",
+          "me": "ono je bilo"
+        }
+      ]
+    },
+    {
+      "id": "k30e05",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Drvo je bilo visoko.",
+      "hint": "Drvo je bilo visoko. — Дерево было высоким.",
+      "options": [
+        "Дерево было высоким.",
+        "Дерево было зелёным.",
+        "Дерево было розовым."
+      ],
+      "answer": "Дерево было высоким.",
+      "explanation": "drvo — среднего рода, поэтому bilo и visoko: Drvo je bilo visoko."
+    },
+    {
+      "id": "k30e06",
+      "type": "choice",
+      "prompt": "Дерево было высоким. — Drvo je bilo ___ .",
+      "options": [
+        "visoko",
+        "visok",
+        "visoka"
+      ],
+      "answer": "visoko",
+      "explanation": "drvo — среднего рода, поэтому bilo и visoko: Drvo je bilo visoko.",
+      "label": "Выбери форму"
+    },
+    {
+      "id": "k30e07",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Mače je bilo malo.",
+      "hint": "Mače je bilo malo. — Котёнок был маленьким.",
+      "options": [
+        "Котёнок был маленьким.",
+        "Котёнок был акулой.",
+        "Котёнок был волком."
+      ],
+      "answer": "Котёнок был маленьким.",
+      "explanation": "mače — котёнок, среднего рода, как prase. Поэтому bilo и malo: Mače je bilo malo."
+    },
+    {
+      "id": "k30e08",
+      "type": "choice",
+      "prompt": "Котёнок был быстрым, как самолёт. — Mače je ___ brzo kao avion.",
+      "options": [
+        "bilo",
+        "bio",
+        "bila"
+      ],
+      "answer": "bilo",
+      "explanation": "mače — котёнок, среднего рода, как prase. Поэтому bilo и malo: Mače je bilo malo.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e09",
+      "type": "choice",
+      "prompt": "Поросёнок был зелёным. — Prase je ___ zeleno.",
+      "options": [
+        "bilo",
+        "bio",
+        "bila"
+      ],
+      "answer": "bilo",
+      "explanation": "ono — «оно». Про него — bilo: ono je bilo. Средний род: drvo, sunce, pivo, prase, mače.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e10",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "дерево было",
+          "me": "drvo je bilo"
+        },
+        {
+          "ru": "котёнок был",
+          "me": "mače je bilo"
+        },
+        {
+          "ru": "волк был",
+          "me": "vuk je bio"
+        },
+        {
+          "ru": "акула была",
+          "me": "ajkula je bila"
+        }
+      ]
+    },
+    {
+      "id": "k30e11",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "oni",
+      "hint": "oni — они (мужской род)",
+      "options": [
+        "они (мужской род)",
+        "они (женский род)",
+        "он"
+      ],
+      "answer": "они (мужской род)",
+      "explanation": "oni — «они» для слов мужского рода: psi, dječaci.",
+      "example": "Oni su bili kod kuće. — Они были дома."
+    },
+    {
+      "id": "k30e12",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "one",
+      "hint": "one — они (женский род)",
+      "options": [
+        "они (женский род)",
+        "они (мужской род)",
+        "она"
+      ],
+      "answer": "они (женский род)",
+      "explanation": "one — «они» для слов женского рода: mačke, sestre.",
+      "example": "One su bile gladne. — Они (женщины) были голодными."
+    },
+    {
+      "id": "k30e13",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "ona",
+      "hint": "ona — они (средний род)",
+      "options": [
+        "они (средний род)",
+        "она",
+        "оно"
+      ],
+      "answer": "они (средний род)",
+      "explanation": "ona — «они» для слов среднего рода: pisma, piva. Пишется так же, как ona «она», различаются по смыслу и глаголу: ona je — она, ona su — они.",
+      "example": "Ona su bila velika. — Они (средний род) были большими."
+    },
+    {
+      "id": "k30e14",
+      "type": "choice",
+      "prompt": "Кошки — это…",
+      "options": [
+        "one",
+        "oni",
+        "ona"
+      ],
+      "answer": "one",
+      "explanation": "В черногорском три «они»: oni — мужской род (psi, dječaci), one — женский (mačke, sestre), ona — средний (pisma, piva).",
+      "label": "Выбери слово"
+    },
+    {
+      "id": "k30e15",
+      "type": "choice",
+      "prompt": "Собаки — это…",
+      "options": [
+        "oni",
+        "one",
+        "ona"
+      ],
+      "answer": "oni",
+      "explanation": "В черногорском три «они»: oni — мужской род (psi, dječaci), one — женский (mačke, sestre), ona — средний (pisma, piva).",
+      "label": "Выбери слово"
+    },
+    {
+      "id": "k30e16",
+      "type": "choice",
+      "prompt": "Письма — это…",
+      "options": [
+        "ona",
+        "oni",
+        "one"
+      ],
+      "answer": "ona",
+      "explanation": "В черногорском три «они»: oni — мужской род (psi, dječaci), one — женский (mačke, sestre), ona — средний (pisma, piva).",
+      "label": "Выбери слово"
+    },
+    {
+      "id": "k30e17",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "они (собаки)",
+          "me": "oni"
+        },
+        {
+          "ru": "они (кошки)",
+          "me": "one"
+        },
+        {
+          "ru": "они (письма)",
+          "me": "ona"
+        },
+        {
+          "ru": "оно (дерево)",
+          "me": "ono"
+        }
+      ]
+    },
+    {
+      "id": "k30e18",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Psi su bili roze.",
+      "hint": "Psi su bili roze. — Собаки были розовыми.",
+      "options": [
+        "Собаки были розовыми.",
+        "Кошки были розовыми.",
+        "Собака была розовой."
+      ],
+      "answer": "Собаки были розовыми.",
+      "explanation": "oni su bili — о мужском роде: psi, dječaci."
+    },
+    {
+      "id": "k30e19",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Mačke su bile gladne kao vuk.",
+      "hint": "Mačke su bile gladne kao vuk. — Кошки были голодными, как волк.",
+      "options": [
+        "Кошки были голодными, как волк.",
+        "Собаки были голодными, как волк.",
+        "Кошка была голодной, как волк."
+      ],
+      "answer": "Кошки были голодными, как волк.",
+      "explanation": "one su bile — о женском роде: mačke, sestre, djevojčice."
+    },
+    {
+      "id": "k30e20",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Pisma su bila duga i zelena.",
+      "hint": "Pisma su bila duga i zelena. — Письма были длинными и зелёными.",
+      "options": [
+        "Письма были длинными и зелёными.",
+        "Письмо было длинным и зелёным.",
+        "Сказки были длинными и зелёными."
+      ],
+      "answer": "Письма были длинными и зелёными.",
+      "explanation": "ona su bila — о среднем роде: pisma, piva. Здесь ona — «они», а не «она». Различает je / su: ona je bila — она была, ona su bila — они были."
+    },
+    {
+      "id": "k30e21",
+      "type": "choice",
+      "prompt": "Сёстры были на дереве. — Sestre su ___ na drvetu.",
+      "options": [
+        "bile",
+        "bili",
+        "bila"
+      ],
+      "answer": "bile",
+      "explanation": "one su bile — о женском роде: mačke, sestre, djevojčice.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e22",
+      "type": "choice",
+      "prompt": "Мальчики были зелёными. — Dječaci su ___ zeleni.",
+      "options": [
+        "bili",
+        "bile",
+        "bila"
+      ],
+      "answer": "bili",
+      "explanation": "oni su bili — о мужском роде: psi, dječaci.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e23",
+      "type": "choice",
+      "prompt": "Письма были голодными. — Pisma su ___ gladna.",
+      "options": [
+        "bila",
+        "bile",
+        "bili"
+      ],
+      "answer": "bila",
+      "explanation": "ona su bila — о среднем роде: pisma, piva. Здесь ona — «они», а не «она». Различает je / su: ona je bila — она была, ona su bila — они были.",
+      "label": "Вставь слово"
+    },
+    {
+      "id": "k30e24",
+      "type": "choice",
+      "prompt": "Ona su bila gladna.",
+      "options": [
+        "Они были голодными.",
+        "Она была голодной.",
+        "Оно было голодным."
+      ],
+      "answer": "Они были голодными.",
+      "explanation": "ona su bila — о среднем роде: pisma, piva. Здесь ona — «они», а не «она». Различает je / su: ona je bila — она была, ona su bila — они были.",
+      "label": "Выбери перевод"
+    },
+    {
+      "id": "k30e25",
+      "type": "choice",
+      "prompt": "Mače je bilo veliko kao drvo.",
+      "options": [
+        "Котёнок был большим, как дерево.",
+        "Котёнок был маленьким, как дерево.",
+        "Дерево было большим, как котёнок."
+      ],
+      "answer": "Котёнок был большим, как дерево.",
+      "byEar": true
+    },
+    {
+      "id": "k30e26",
+      "type": "choice",
+      "prompt": "Ajkule su bile roze.",
+      "options": [
+        "Акулы были розовыми.",
+        "Акула была розовой.",
+        "Черепахи были розовыми."
+      ],
+      "answer": "Акулы были розовыми.",
+      "byEar": true
+    },
+    {
+      "id": "k30e27",
+      "type": "word_bank",
+      "prompt": "Дерево было высоким.",
+      "answer": "Drvo je bilo visoko.",
+      "bank": [
+        "visoko",
+        "je",
+        "drvo",
+        "bilo"
+      ]
+    },
+    {
+      "id": "k30e28",
+      "type": "word_bank",
+      "prompt": "Котёнок был маленьким.",
+      "answer": "Mače je bilo malo.",
+      "bank": [
+        "malo",
+        "je",
+        "mače",
+        "bilo"
+      ]
+    },
+    {
+      "id": "k30e29",
+      "type": "word_bank",
+      "prompt": "Кошки были зелёными.",
+      "answer": "Mačke su bile zelene.",
+      "bank": [
+        "zelene",
+        "su",
+        "mačke",
+        "bile"
+      ]
+    },
+    {
+      "id": "k30e30",
+      "type": "speaking",
+      "phrase": "Drvo je bilo visoko.",
+      "translation": "Дерево было высоким."
+    },
+    {
+      "id": "k30e31",
+      "type": "repeat",
+      "phrase": "Psi su bili roze kao prase.",
+      "translation": "Собаки были розовыми, как поросёнок."
+    },
+    {
+      "id": "k30e32",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "Дерево было высоким.",
+          "me": "Drvo je bilo visoko."
+        },
+        {
+          "ru": "Котёнок был большим, как дерево.",
+          "me": "Mače je bilo veliko kao drvo."
+        },
+        {
+          "ru": "Собаки были розовыми.",
+          "me": "Psi su bili roze."
+        },
+        {
+          "ru": "Кошки были зелёными.",
+          "me": "Mačke su bile zelene."
+        },
+        {
+          "ru": "Письма были голодными.",
+          "me": "Pisma su bila gladna."
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "me": "ono",
+      "ru": "оно"
+    },
+    {
+      "me": "bilo",
+      "ru": "было"
+    },
+    {
+      "me": "one",
+      "ru": "они (женский род)"
+    },
+    {
+      "me": "bile",
+      "ru": "были (женский род)"
+    },
+    {
+      "me": "ona su bila",
+      "ru": "они были (средний род)"
+    }
+  ]
+}
