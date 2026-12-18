@@ -1,0 +1,469 @@
+{
+  "id": "k74",
+  "title": "Htjela bih… Želje i molbe",
+  "exercises": [
+    {
+      "id": "k74e01",
+      "type": "choice",
+      "prompt": "Как сказать 47 389?",
+      "options": [
+        "četrdeset sedam hiljada trista osamdeset devet",
+        "četrdeset sedam hiljade trista osamdeset devet",
+        "četrdeset sedam hiljada tri sto osamdeset devet"
+      ],
+      "answer": "četrdeset sedam hiljada trista osamdeset devet",
+      "explanation": "sedam — значит hiljada, как sedam dana. 300 — trista, одним словом.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k74e02",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "bih",
+      "hint": "bih — бы (для «я»)",
+      "options": [
+        "бы (для «я»)",
+        "был",
+        "буду"
+      ],
+      "answer": "бы (для «я»)",
+      "explanation": "bih — «бы» для «я». Встаёт вторым, как sam: kupila sam — купила, kupila bih — купила бы.",
+      "example": "Ja bih spavala. — Я бы поспала."
+    },
+    {
+      "id": "k74e03",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Htjela bih kafu.",
+      "hint": "Htjela bih kafu. — Я бы хотела кофе.",
+      "options": [
+        "Я бы хотела кофе.",
+        "Я хочу кофе.",
+        "Я хотела кофе."
+      ],
+      "answer": "Я бы хотела кофе.",
+      "explanation": "htjela bih — я бы хотела: вежливее, чем hoću. Мужчина скажет htio bih."
+    },
+    {
+      "id": "k74e04",
+      "type": "gaps",
+      "title": "htio или htjela",
+      "rows": [
+        {
+          "text": "Marko: «___ bih čaj.»",
+          "answers": [
+            "Htio"
+          ],
+          "ru": "Марко: «Я бы хотел чаю.»"
+        },
+        {
+          "text": "Jelena: «___ bih kafu.»",
+          "answers": [
+            "Htjela"
+          ],
+          "ru": "Елена: «Я бы хотела кофе.»"
+        },
+        {
+          "text": "Luka: «___ bih vodu.»",
+          "answers": [
+            "Htio"
+          ],
+          "ru": "Лука: «Я бы хотел воды.»"
+        }
+      ],
+      "decoys": [
+        "hoću",
+        "htjeli"
+      ],
+      "explanation": "Как в прошедшем: он — htio, она — htjela: htio bih, htjela bih."
+    },
+    {
+      "id": "k74e05",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "onaj",
+      "hint": "onaj — тот",
+      "options": [
+        "тот",
+        "этот",
+        "мой"
+      ],
+      "answer": "тот",
+      "explanation": "onaj — тот, ona — та, ono — то. Ту сумку — onu tašnu, как novu tašnu.",
+      "example": "Onaj pas je veliki. — Тот пёс большой."
+    },
+    {
+      "id": "k74e06",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "siv",
+      "hint": "siv — серый",
+      "options": [
+        "серый",
+        "синий",
+        "белый"
+      ],
+      "answer": "серый",
+      "explanation": "siv, siva, sivo — серый: siv kaput, siva tašna.",
+      "example": "Mačka je siva. — Кошка серая."
+    },
+    {
+      "id": "k74e07",
+      "type": "word_bank",
+      "prompt": "Я бы хотела купить ту серую сумку.",
+      "answer": "Htjela bih kupiti onu sivu tašnu.",
+      "bank": [
+        "tašnu",
+        "sivu",
+        "onu",
+        "kupiti",
+        "bih",
+        "htjela"
+      ],
+      "explanation": "Купить что? — ona siva tašna → onu sivu tašnu, как nova → novu."
+    },
+    {
+      "id": "k74e08",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "bismo",
+      "hint": "bismo — бы (для «мы»)",
+      "options": [
+        "бы (для «мы»)",
+        "бы (для «я»)",
+        "были"
+      ],
+      "answer": "бы (для «мы»)",
+      "explanation": "mi — bismo: htjeli bismo — мы бы хотели. Встаёт вторым, как smo.",
+      "example": "Mi bismo spavali. — Мы бы поспали."
+    },
+    {
+      "id": "k74e09",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "odmor",
+      "hint": "odmor — отпуск, отдых",
+      "options": [
+        "отпуск, отдых",
+        "работа",
+        "праздник"
+      ],
+      "answer": "отпуск, отдых",
+      "explanation": "odmor — отпуск, отдых, мужской род. В отпуск — na odmor, в отпуске — na odmoru.",
+      "example": "Sjutra idem na odmor. — Завтра я еду в отпуск."
+    },
+    {
+      "id": "k74e10",
+      "type": "word_bank",
+      "prompt": "Мы бы хотели поехать в отпуск на тёплое море.",
+      "answer": "Htjeli bismo ići na odmor na toplo more.",
+      "bank": [
+        "more",
+        "toplo",
+        "na",
+        "odmor",
+        "na",
+        "ići",
+        "bismo",
+        "htjeli"
+      ],
+      "explanation": "more — средний род: toplo more, как toplo je."
+    },
+    {
+      "id": "k74e11",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "miran",
+      "hint": "miran — спокойный, тихий",
+      "options": [
+        "спокойный, тихий",
+        "тёплый",
+        "далёкий"
+      ],
+      "answer": "спокойный, тихий",
+      "explanation": "miran, mirna, mirno: mirno more — спокойное море.",
+      "example": "Pas je miran. — Собака спокойная."
+    },
+    {
+      "id": "k74e12",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "dalek",
+      "hint": "dalek — далёкий",
+      "options": [
+        "далёкий",
+        "близкий",
+        "высокий"
+      ],
+      "answer": "далёкий",
+      "explanation": "dalek, daleka, daleko. Daleko — и «далеко»: more je daleko.",
+      "example": "More je daleko. — Море далеко."
+    },
+    {
+      "id": "k74e13",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "san",
+      "hint": "san — мечта; сон",
+      "options": [
+        "мечта; сон",
+        "отдых",
+        "дом"
+      ],
+      "answer": "мечта; сон",
+      "explanation": "san — и сон, и мечта: moj san — моя мечта.",
+      "example": "Moj san je velika kuća. — Моя мечта — большой дом."
+    },
+    {
+      "id": "k74e14",
+      "type": "word_bank",
+      "prompt": "Htjela bih živjeti daleko od grada.",
+      "answer": "Я бы хотела жить далеко от города.",
+      "bank": [
+        "города",
+        "от",
+        "далеко",
+        "жить",
+        "хотела",
+        "бы",
+        "я"
+      ],
+      "explanation": "daleko od grada — далеко от города: od, как kod."
+    },
+    {
+      "id": "k74e15",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "biste",
+      "hint": "biste — бы (для «вы»)",
+      "options": [
+        "бы (для «вы»)",
+        "бы (для «мы»)",
+        "бы (для «я»)"
+      ],
+      "answer": "бы (для «вы»)",
+      "explanation": "vi — biste. Вежливый вопрос: Biste li htjeli kafu? — Не хотели бы вы кофе?",
+      "example": "Gdje biste živjeli? — Где бы вы жили?"
+    },
+    {
+      "id": "k74e16",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "bi",
+      "hint": "bi — бы (для «ты», «он», «она», «они»)",
+      "options": [
+        "бы (для «ты», «он», «она», «они»)",
+        "бы (для «я»)",
+        "бы (для «мы»)"
+      ],
+      "answer": "бы (для «ты», «он», «она», «они»)",
+      "explanation": "ti, on, ona, oni — все bi: on bi htio, ona bi htjela.",
+      "example": "On bi spavao. — Он бы поспал."
+    },
+    {
+      "id": "k74e17",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "я",
+          "me": "bih"
+        },
+        {
+          "ru": "ты",
+          "me": "bi"
+        },
+        {
+          "ru": "мы",
+          "me": "bismo"
+        },
+        {
+          "ru": "вы",
+          "me": "biste"
+        }
+      ],
+      "explanation": "Он, она, они — тоже bi."
+    },
+    {
+      "id": "k74e18",
+      "type": "gaps",
+      "title": "bih, bismo, biste или bi",
+      "rows": [
+        {
+          "text": "Ja ___ htjela kafu.",
+          "answers": [
+            "bih"
+          ],
+          "ru": "Я бы хотела кофе."
+        },
+        {
+          "text": "Mi ___ htjeli čaj.",
+          "answers": [
+            "bismo"
+          ],
+          "ru": "Мы бы хотели чаю."
+        },
+        {
+          "text": "Vi ___ htjeli vodu?",
+          "answers": [
+            "biste"
+          ],
+          "ru": "Вы бы хотели воды?"
+        },
+        {
+          "text": "Ona ___ htjela tašnu.",
+          "answers": [
+            "bi"
+          ],
+          "ru": "Она бы хотела сумочку."
+        }
+      ],
+      "decoys": [
+        "sam",
+        "smo"
+      ],
+      "explanation": "ja — bih, mi — bismo, vi — biste, ona — bi."
+    },
+    {
+      "id": "k74e19",
+      "type": "choice",
+      "prompt": "— Biste li htjeli kafu?\n— Ne, hvala. Htjela bih čaj.\n\nЧто хочет гостья?",
+      "options": [
+        "Чай.",
+        "Кофе.",
+        "Ничего."
+      ],
+      "answer": "Чай.",
+      "explanation": "Biste li htjeli…? — не хотели бы вы…? Htjela bih čaj — я бы хотела чаю.",
+      "label": "Мини-диалог"
+    },
+    {
+      "id": "k74e20",
+      "type": "choice",
+      "prompt": "Ты в кафе и вежливо просишь воды. Что скажешь?",
+      "options": [
+        "Htjela bih vodu, molim vas.",
+        "Hoću vodu!",
+        "Htjela sam vodu."
+      ],
+      "answer": "Htjela bih vodu, molim vas.",
+      "explanation": "htjela bih — вежливо. htjela sam — «я хотела», о прошлом.",
+      "label": "Что скажешь?"
+    },
+    {
+      "id": "k74e21",
+      "type": "choice",
+      "prompt": "Я купила новую сумочку. — Kupila ___ novu tašnu.",
+      "options": [
+        "sam",
+        "bih",
+        "je"
+      ],
+      "answer": "sam",
+      "explanation": "Купила — kupila sam. Купила бы — kupila bih.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k74e22",
+      "type": "word_bank",
+      "prompt": "Мы бы хотели жить на море.",
+      "answer": "Htjeli bismo živjeti na moru.",
+      "bank": [
+        "moru",
+        "na",
+        "živjeti",
+        "bismo",
+        "htjeli"
+      ],
+      "byEar": true,
+      "explanation": "htjeli bismo — мы бы хотели."
+    },
+    {
+      "id": "k74e23",
+      "type": "word_bank",
+      "prompt": "Gdje biste htjeli živjeti?",
+      "answer": "Где бы вы хотели жить?",
+      "bank": [
+        "жить",
+        "хотели",
+        "вы",
+        "бы",
+        "где"
+      ],
+      "explanation": "biste встаёт сразу за gdje."
+    },
+    {
+      "id": "k74e24",
+      "type": "word_bank",
+      "prompt": "Он бы хотел большую машину.",
+      "answer": "On bi htio veliki auto.",
+      "bank": [
+        "auto",
+        "veliki",
+        "htio",
+        "bi",
+        "on"
+      ],
+      "explanation": "auto — мужской род: veliki auto."
+    },
+    {
+      "id": "k74e25",
+      "type": "speaking",
+      "phrase": "Htjela bih kupiti onu sivu tašnu.",
+      "translation": "Я бы хотела купить ту серую сумку."
+    },
+    {
+      "id": "k74e26",
+      "type": "speaking",
+      "phrase": "Htjeli bismo ići na odmor na toplo more.",
+      "translation": "Мы бы хотели поехать в отпуск на тёплое море."
+    },
+    {
+      "id": "k74e27",
+      "type": "repeat",
+      "phrase": "Biste li htjeli kafu?",
+      "translation": "Не хотели бы вы кофе?"
+    }
+  ],
+  "words": [
+    {
+      "me": "bih",
+      "ru": "бы (для «я»)"
+    },
+    {
+      "me": "onaj",
+      "ru": "тот"
+    },
+    {
+      "me": "siv",
+      "ru": "серый"
+    },
+    {
+      "me": "bismo",
+      "ru": "бы (для «мы»)"
+    },
+    {
+      "me": "odmor",
+      "ru": "отпуск, отдых"
+    },
+    {
+      "me": "miran",
+      "ru": "спокойный, тихий"
+    },
+    {
+      "me": "dalek",
+      "ru": "далёкий"
+    },
+    {
+      "me": "san",
+      "ru": "мечта; сон"
+    },
+    {
+      "me": "biste",
+      "ru": "бы (для «вы»)"
+    },
+    {
+      "me": "bi",
+      "ru": "бы (для «ты», «он», «она», «они»)"
+    }
+  ]
+}
