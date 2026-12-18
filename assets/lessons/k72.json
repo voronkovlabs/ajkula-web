@@ -1,0 +1,460 @@
+{
+  "id": "k72",
+  "title": "Devetsto devedeset devet eura. Do hiljadu, misliti i željeti",
+  "exercises": [
+    {
+      "id": "k72e01",
+      "type": "choice",
+      "prompt": "Как сказать 350?",
+      "options": [
+        "trista pedeset",
+        "tri sto pedeset",
+        "trideset pedeset"
+      ],
+      "answer": "trista pedeset",
+      "explanation": "trista — триста, особое слово. Потом десятки: trista pedeset.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k72e02",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "šesto",
+      "hint": "šesto — шестьсот",
+      "options": [
+        "шестьсот",
+        "шестьдесят",
+        "шестнадцать"
+      ],
+      "answer": "шестьсот",
+      "explanation": "šest + sto: st выпадает — šesto.",
+      "example": "U gradu ima šesto mačaka. — В городе шестьсот кошек."
+    },
+    {
+      "id": "k72e03",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "sedamsto",
+      "hint": "sedamsto — семьсот",
+      "options": [
+        "семьсот",
+        "семьдесят",
+        "семнадцать"
+      ],
+      "answer": "семьсот",
+      "explanation": "sedam + sto = sedamsto.",
+      "example": "Ovdje ima sedamsto krava. — Здесь семьсот коров."
+    },
+    {
+      "id": "k72e04",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "osamsto",
+      "hint": "osamsto — восемьсот",
+      "options": [
+        "восемьсот",
+        "восемьдесят",
+        "восемнадцать"
+      ],
+      "answer": "восемьсот",
+      "explanation": "osam + sto = osamsto.",
+      "example": "Imamo osamsto jaja. — У нас восемьсот яиц."
+    },
+    {
+      "id": "k72e05",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "devetsto",
+      "hint": "devetsto — девятьсот",
+      "options": [
+        "девятьсот",
+        "девяносто",
+        "девятнадцать"
+      ],
+      "answer": "девятьсот",
+      "explanation": "devet + sto = devetsto. Здесь t остаётся, в отличие от devedeset.",
+      "example": "U prodavnici ima devetsto flaša vode. — В магазине девятьсот бутылок воды."
+    },
+    {
+      "id": "k72e06",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "500",
+          "me": "petsto"
+        },
+        {
+          "ru": "600",
+          "me": "šesto"
+        },
+        {
+          "ru": "700",
+          "me": "sedamsto"
+        },
+        {
+          "ru": "800",
+          "me": "osamsto"
+        },
+        {
+          "ru": "900",
+          "me": "devetsto"
+        }
+      ],
+      "explanation": "Число + sto, одним словом."
+    },
+    {
+      "id": "k72e07",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "hiljada",
+      "hint": "hiljada — тысяча",
+      "options": [
+        "тысяча",
+        "сто",
+        "миллион"
+      ],
+      "answer": "тысяча",
+      "explanation": "hiljada — тысяча, женский род. О цене говорят hiljadu: košta hiljadu eura.",
+      "example": "Krava košta hiljadu eura. — Корова стоит тысячу евро."
+    },
+    {
+      "id": "k72e08",
+      "type": "choice",
+      "prompt": "Как сказать 655?",
+      "options": [
+        "šesto pedeset pet",
+        "šest sto pedeset pet",
+        "šesto petnaest pet"
+      ],
+      "answer": "šesto pedeset pet",
+      "explanation": "Сотни, десятки, единицы — отдельными словами: šesto pedeset pet.",
+      "label": "Выбери верное"
+    },
+    {
+      "id": "k72e09",
+      "type": "word_bank",
+      "prompt": "Четыреста шестьдесят семь динаров.",
+      "answer": "Četiristo šezdeset sedam dinara.",
+      "bank": [
+        "dinara",
+        "sedam",
+        "šezdeset",
+        "četiristo"
+      ],
+      "explanation": "sedam — значит dinara, как sedam dana."
+    },
+    {
+      "id": "k72e10",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "vino",
+      "hint": "vino — вино",
+      "options": [
+        "вино",
+        "вода",
+        "пиво"
+      ],
+      "answer": "вино",
+      "explanation": "vino — вино, средний род. Бутылка вина — flaša vina, как flaša vode.",
+      "example": "Ovo vino je skupo. — Это вино дорогое."
+    },
+    {
+      "id": "k72e11",
+      "type": "choice",
+      "label": "Новый глагол",
+      "prompt": "željeti",
+      "hint": "željeti — хотеть",
+      "options": [
+        "хотеть",
+        "думать",
+        "платить"
+      ],
+      "answer": "хотеть",
+      "explanation": "željeti — хотеть, желать: želim, želiš, želi. Вежливее, чем hoću: в магазине и в кафе говорят želim.",
+      "example": "Želim pomfrit. — Я хочу картошку фри."
+    },
+    {
+      "id": "k72e12",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Želim ovu flašu vina.",
+      "hint": "Želim ovu flašu vina. — Я хочу эту бутылку вина.",
+      "options": [
+        "Я хочу эту бутылку вина.",
+        "Я купила эту бутылку вина.",
+        "Я пью эту бутылку вина."
+      ],
+      "answer": "Я хочу эту бутылку вина.",
+      "explanation": "Хочу что? — ova flaša → ovu flašu, как nova tašna → novu tašnu."
+    },
+    {
+      "id": "k72e13",
+      "type": "word_bank",
+      "prompt": "Хочу эту бутылку вина за шестьсот пятьдесят пять динаров.",
+      "answer": "Želim ovu flašu vina za šesto pedeset pet dinara.",
+      "bank": [
+        "dinara",
+        "pet",
+        "pedeset",
+        "šesto",
+        "za",
+        "vina",
+        "flašu",
+        "ovu",
+        "želim"
+      ],
+      "explanation": "za + цена: za šesto pedeset pet dinara. pet — значит dinara."
+    },
+    {
+      "id": "k72e14",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "cijena",
+      "hint": "cijena — цена",
+      "options": [
+        "цена",
+        "скидка",
+        "сдача"
+      ],
+      "answer": "цена",
+      "explanation": "cijena — цена, женский род: nova cijena.",
+      "example": "Cijena je sto eura. — Цена — сто евро."
+    },
+    {
+      "id": "k72e15",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "popust",
+      "hint": "popust — скидка",
+      "options": [
+        "скидка",
+        "цена",
+        "счёт"
+      ],
+      "answer": "скидка",
+      "explanation": "popust — скидка, мужской род. Со скидкой — sa popustom: запомним целиком.",
+      "example": "Ovo je veliki popust. — Это большая скидка."
+    },
+    {
+      "id": "k72e16",
+      "type": "choice",
+      "label": "Новый глагол",
+      "prompt": "misliti",
+      "hint": "misliti — думать",
+      "options": [
+        "думать",
+        "хотеть",
+        "знать"
+      ],
+      "answer": "думать",
+      "explanation": "misliti — думать: mislim, misliš, misli. «Думаю, что…» — mislim da…",
+      "example": "Mislim da pada kiša. — Думаю, идёт дождь."
+    },
+    {
+      "id": "k72e17",
+      "type": "word_bank",
+      "prompt": "Думаю, девятьсот девяносто девять евро — это цена со скидкой.",
+      "answer": "Mislim da je devetsto devedeset devet eura cijena sa popustom.",
+      "bank": [
+        "popustom",
+        "sa",
+        "cijena",
+        "eura",
+        "devet",
+        "devedeset",
+        "devetsto",
+        "je",
+        "da",
+        "mislim"
+      ],
+      "explanation": "mislim da je… — думаю, что это… je встаёт сразу после da."
+    },
+    {
+      "id": "k72e18",
+      "type": "gaps",
+      "title": "mislim или želim",
+      "rows": [
+        {
+          "text": "___ da je to skupo.",
+          "answers": [
+            "Mislim"
+          ],
+          "ru": "Думаю, это дорого."
+        },
+        {
+          "text": "___ kafu, molim vas.",
+          "answers": [
+            "Želim"
+          ],
+          "ru": "Я хочу кофе, пожалуйста."
+        },
+        {
+          "text": "___ ovu tašnu.",
+          "answers": [
+            "Želim"
+          ],
+          "ru": "Хочу эту сумочку."
+        },
+        {
+          "text": "___ da je cijena sto eura.",
+          "answers": [
+            "Mislim"
+          ],
+          "ru": "Думаю, цена сто евро."
+        }
+      ],
+      "decoys": [
+        "misliti",
+        "željeti"
+      ],
+      "explanation": "mislim da… — думаю, что…; želim + что: želim kafu."
+    },
+    {
+      "id": "k72e19",
+      "type": "choice",
+      "prompt": "Я купила сумочку за двести евро. — ___ sam tašnu za dvjesta eura.",
+      "options": [
+        "Kupila",
+        "Platila",
+        "Kupiti"
+      ],
+      "answer": "Kupila",
+      "explanation": "Купить за… — kupiti za: kupila sam za dvjesta eura.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k72e20",
+      "type": "word_bank",
+      "prompt": "Цена со скидкой — семьсот восемьдесят два динара.",
+      "answer": "Cijena sa popustom je sedamsto osamdeset dva dinara.",
+      "bank": [
+        "dinara",
+        "dva",
+        "osamdeset",
+        "sedamsto",
+        "je",
+        "popustom",
+        "sa",
+        "cijena"
+      ],
+      "byEar": true,
+      "explanation": "dva — значит dinara, как dva brata."
+    },
+    {
+      "id": "k72e21",
+      "type": "word_bank",
+      "prompt": "Mislim da je cijena osamsto dvanaest eura.",
+      "answer": "Думаю, цена восемьсот двенадцать евро.",
+      "bank": [
+        "евро",
+        "двенадцать",
+        "восемьсот",
+        "цена",
+        "думаю"
+      ],
+      "explanation": "mislim da je cijena… — думаю, что цена…"
+    },
+    {
+      "id": "k72e22",
+      "type": "word_bank",
+      "prompt": "Kupio je auto za devetsto trideset eura.",
+      "answer": "Он купил машину за девятьсот тридцать евро.",
+      "bank": [
+        "евро",
+        "тридцать",
+        "девятьсот",
+        "за",
+        "машину",
+        "купил",
+        "он"
+      ],
+      "explanation": "za + цена: za devetsto trideset eura."
+    },
+    {
+      "id": "k72e23",
+      "type": "choice",
+      "prompt": "— Koliko košta ovo vino?\n— Šesto dvadeset dinara.\n— A sa popustom?\n— Petsto.\n\nСколько стоит вино со скидкой?",
+      "options": [
+        "500 динаров",
+        "620 динаров",
+        "120 динаров"
+      ],
+      "answer": "500 динаров",
+      "explanation": "sa popustom — со скидкой: petsto, пятьсот.",
+      "label": "Мини-диалог"
+    },
+    {
+      "id": "k72e24",
+      "type": "choice",
+      "prompt": "Продавец говорит: «Košta hiljadu eura». Ты думаешь, что это дорого. Что скажешь?",
+      "options": [
+        "Mislim da je to skupo.",
+        "Mislim da je to jeftino.",
+        "Želim da je to skupo."
+      ],
+      "answer": "Mislim da je to skupo.",
+      "explanation": "mislim da… — думаю, что…",
+      "label": "Что скажешь?"
+    },
+    {
+      "id": "k72e25",
+      "type": "speaking",
+      "phrase": "Želim ovu flašu vina za šesto pedeset pet dinara.",
+      "translation": "Хочу эту бутылку вина за шестьсот пятьдесят пять динаров."
+    },
+    {
+      "id": "k72e26",
+      "type": "speaking",
+      "phrase": "Mislim da je devetsto devedeset devet eura cijena sa popustom.",
+      "translation": "Думаю, девятьсот девяносто девять евро — это цена со скидкой."
+    },
+    {
+      "id": "k72e27",
+      "type": "repeat",
+      "phrase": "Šesto, sedamsto, osamsto, devetsto, hiljada.",
+      "translation": "Шестьсот, семьсот, восемьсот, девятьсот, тысяча."
+    }
+  ],
+  "words": [
+    {
+      "me": "šesto",
+      "ru": "шестьсот"
+    },
+    {
+      "me": "sedamsto",
+      "ru": "семьсот"
+    },
+    {
+      "me": "osamsto",
+      "ru": "восемьсот"
+    },
+    {
+      "me": "devetsto",
+      "ru": "девятьсот"
+    },
+    {
+      "me": "hiljada",
+      "ru": "тысяча"
+    },
+    {
+      "me": "vino",
+      "ru": "вино"
+    },
+    {
+      "me": "željeti",
+      "ru": "хотеть"
+    },
+    {
+      "me": "cijena",
+      "ru": "цена"
+    },
+    {
+      "me": "popust",
+      "ru": "скидка"
+    },
+    {
+      "me": "misliti",
+      "ru": "думать"
+    }
+  ]
+}

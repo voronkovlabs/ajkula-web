@@ -386,6 +386,79 @@
       "title": "Nije bilo struje. Ne bacajte smeće!",
       "file": "k61.json",
       "section": "Раздел 4"
+    },
+    {
+      "id": "k62",
+      "title": "Meni da, a tebi? Mi i meni",
+      "file": "k62.json",
+      "section": "Раздел 4"
+    },
+    {
+      "id": "k63",
+      "title": "Nama je lijepo, a vama? Nam i nama",
+      "file": "k63.json",
+      "section": "Раздел 4"
+    },
+    {
+      "id": "k64",
+      "title": "Čuješ li me? Me i mene",
+      "file": "k64.json",
+      "section": "Раздел 4"
+    },
+    {
+      "id": "k65",
+      "title": "Krokodil se zaljubio. Ga i njega, je i nju",
+      "file": "k65.json",
+      "section": "Раздел 4"
+    },
+    {
+      "id": "k66",
+      "title": "Kakav lijep cvijet! Nas, vas, ih",
+      "file": "k66.json",
+      "section": "Раздел 4"
+    },
+    {
+      "id": "kt4",
+      "title": "Тест: Раздел 4",
+      "file": "kt4.json",
+      "section": "Раздел 4",
+      "test": true
+    },
+    {
+      "id": "k67",
+      "title": "Koliko je sati? Vrijeme i sat",
+      "file": "k67.json",
+      "section": "Раздел 5"
+    },
+    {
+      "id": "k68",
+      "title": "Od osam do dvadeset. Brojevi do dvadeset",
+      "file": "k68.json",
+      "section": "Раздел 5"
+    },
+    {
+      "id": "k69",
+      "title": "Koliko često? Uvijek, ponekad, rijetko",
+      "file": "k69.json",
+      "section": "Раздел 5"
+    },
+    {
+      "id": "k70",
+      "title": "Sedamdeset tri krokodila. Brojevi do devedeset",
+      "file": "k70.json",
+      "section": "Раздел 5"
+    },
+    {
+      "id": "k71",
+      "title": "Sto dvadeset pet eura. Stotine, kupiti i platiti",
+      "file": "k71.json",
+      "section": "Раздел 5"
+    },
+    {
+      "id": "k72",
+      "title": "Devetsto devedeset devet eura. Do hiljadu, misliti i željeti",
+      "file": "k72.json",
+      "section": "Раздел 5"
     }
   ]
 }

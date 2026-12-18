@@ -1,0 +1,445 @@
+{
+  "id": "k71",
+  "title": "Sto dvadeset pet eura. Stotine, kupiti i platiti",
+  "exercises": [
+    {
+      "id": "k71e01",
+      "type": "choice",
+      "prompt": "Как сказать 90?",
+      "options": [
+        "devedeset",
+        "devetnaest",
+        "devet deset"
+      ],
+      "answer": "devedeset",
+      "explanation": "devet + deset, t выпадает: devedeset.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k71e02",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "sto",
+      "hint": "sto — сто",
+      "options": [
+        "сто",
+        "десять",
+        "тысяча"
+      ],
+      "answer": "сто",
+      "explanation": "sto — сто. После sto — как после pet: sto eura, sto godina.",
+      "example": "Baba ima sto godina. — Бабушке сто лет."
+    },
+    {
+      "id": "k71e03",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "dvjesta",
+      "hint": "dvjesta — двести",
+      "options": [
+        "двести",
+        "двенадцать",
+        "двадцать"
+      ],
+      "answer": "двести",
+      "explanation": "dvjesta — двести: dvije + sto. Через je, как dvije.",
+      "example": "Ovdje ima dvjesta kornjača. — Здесь двести черепах."
+    },
+    {
+      "id": "k71e04",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "trista",
+      "hint": "trista — триста",
+      "options": [
+        "триста",
+        "тринадцать",
+        "тридцать"
+      ],
+      "answer": "триста",
+      "explanation": "trista — триста: tri + sto.",
+      "example": "Trista mačaka spava na krevetu. — Триста кошек спят на кровати."
+    },
+    {
+      "id": "k71e05",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "četiristo",
+      "hint": "četiristo — четыреста",
+      "options": [
+        "четыреста",
+        "сорок",
+        "четырнадцать"
+      ],
+      "answer": "четыреста",
+      "explanation": "četiristo — četiri + sto, одним словом. Дальше так же: petsto.",
+      "example": "Imamo četiristo jaja. — У нас четыреста яиц."
+    },
+    {
+      "id": "k71e06",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "petsto",
+      "hint": "petsto — пятьсот",
+      "options": [
+        "пятьсот",
+        "пятьдесят",
+        "пятнадцать"
+      ],
+      "answer": "пятьсот",
+      "explanation": "petsto — pet + sto, одним словом.",
+      "example": "Kaput košta petsto eura. — Пальто стоит пятьсот евро."
+    },
+    {
+      "id": "k71e07",
+      "type": "match",
+      "pairs": [
+        {
+          "ru": "100",
+          "me": "sto"
+        },
+        {
+          "ru": "200",
+          "me": "dvjesta"
+        },
+        {
+          "ru": "300",
+          "me": "trista"
+        },
+        {
+          "ru": "400",
+          "me": "četiristo"
+        },
+        {
+          "ru": "500",
+          "me": "petsto"
+        }
+      ],
+      "explanation": "dvjesta и trista — особые. Дальше просто число + sto: četiristo, petsto."
+    },
+    {
+      "id": "k71e08",
+      "type": "choice",
+      "prompt": "Как сказать 125?",
+      "options": [
+        "sto dvadeset pet",
+        "dvadeset pet sto",
+        "sto dvanaest pet"
+      ],
+      "answer": "sto dvadeset pet",
+      "explanation": "Как с десятками: сначала сотни, потом десятки, потом единицы — sto dvadeset pet.",
+      "label": "Выбери верное"
+    },
+    {
+      "id": "k71e09",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "tašna",
+      "hint": "tašna — сумочка",
+      "options": [
+        "сумочка",
+        "кошелёк",
+        "шапка"
+      ],
+      "answer": "сумочка",
+      "explanation": "tašna — женская сумочка, женский род: nova tašna.",
+      "example": "Tašna je na krevetu. — Сумочка на кровати."
+    },
+    {
+      "id": "k71e10",
+      "type": "choice",
+      "label": "Новый глагол",
+      "prompt": "kupiti",
+      "hint": "kupiti — купить",
+      "options": [
+        "купить",
+        "продать",
+        "заплатить"
+      ],
+      "answer": "купить",
+      "explanation": "kupiti — купить. Прошедшее: kupio, kupila — kupila sam. Знакомое kupuješ — «покупаешь», то же слово.",
+      "example": "Juče sam kupila kafu. — Вчера я купила кофе."
+    },
+    {
+      "id": "k71e11",
+      "type": "choice",
+      "label": "Новая фраза",
+      "prompt": "Kupila sam novu tašnu.",
+      "hint": "Kupila sam novu tašnu. — Я купила новую сумочку.",
+      "options": [
+        "Я купила новую сумочку.",
+        "Я продала новую сумочку.",
+        "Я потеряла новую сумочку."
+      ],
+      "answer": "Я купила новую сумочку.",
+      "explanation": "Купила что? — tašna → tašnu, nova → novu, как bijela ptica → bijelu pticu."
+    },
+    {
+      "id": "k71e12",
+      "type": "choice",
+      "label": "Новый глагол",
+      "prompt": "platiti",
+      "hint": "platiti — заплатить",
+      "options": [
+        "заплатить",
+        "купить",
+        "стоить"
+      ],
+      "answer": "заплатить",
+      "explanation": "platiti — заплатить: platila sam, platio je. Сколько — без предлога: platila sam sto eura.",
+      "example": "Platio sam račun. — Я оплатил счёт."
+    },
+    {
+      "id": "k71e13",
+      "type": "word_bank",
+      "prompt": "Platila sam sto dvadeset pet eura.",
+      "answer": "Я заплатила сто двадцать пять евро.",
+      "bank": [
+        "евро",
+        "пять",
+        "двадцать",
+        "сто",
+        "заплатила",
+        "я"
+      ],
+      "explanation": "pet — значит eura, как pet godina."
+    },
+    {
+      "id": "k71e14",
+      "type": "word_bank",
+      "prompt": "Я купила новую сумочку.",
+      "answer": "Kupila sam novu tašnu.",
+      "bank": [
+        "tašnu",
+        "novu",
+        "sam",
+        "kupila"
+      ],
+      "explanation": "sam вторым: kupila sam."
+    },
+    {
+      "id": "k71e15",
+      "type": "gaps",
+      "title": "kupila или platila",
+      "rows": [
+        {
+          "text": "___ sam novu tašnu.",
+          "answers": [
+            "Kupila"
+          ],
+          "ru": "Я купила новую сумочку."
+        },
+        {
+          "text": "___ sam trista eura.",
+          "answers": [
+            "Platila"
+          ],
+          "ru": "Я заплатила триста евро."
+        },
+        {
+          "text": "Tašnu sam ___ za dvjesta eura.",
+          "answers": [
+            "kupila"
+          ],
+          "ru": "Сумочку я купила за двести евро."
+        }
+      ],
+      "decoys": [
+        "kupiti",
+        "platiti"
+      ],
+      "explanation": "kupila — что купила, platila — сколько заплатила. Купить за… — kupiti za: kupila sam za dvjesta eura."
+    },
+    {
+      "id": "k71e16",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "dinar",
+      "hint": "dinar — динар",
+      "options": [
+        "динар",
+        "евро",
+        "цент"
+      ],
+      "answer": "динар",
+      "explanation": "dinar — деньги Сербии, мужской род. После числа — dinara: dva dinara, sto dinara.",
+      "example": "Kafa košta sto dinara. — Кофе стоит сто динаров."
+    },
+    {
+      "id": "k71e17",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "karta",
+      "hint": "karta — билет",
+      "options": [
+        "билет",
+        "карта",
+        "чек"
+      ],
+      "answer": "билет",
+      "explanation": "karta — билет, женский род. Билет на автобус — karta za autobus. Много билетов — karte.",
+      "example": "Karta je skupa. — Билет дорогой."
+    },
+    {
+      "id": "k71e18",
+      "type": "word_bank",
+      "prompt": "Мы купили билеты на автобус за триста пятьдесят динаров.",
+      "answer": "Kupili smo karte za autobus za trista pedeset dinara.",
+      "bank": [
+        "dinara",
+        "pedeset",
+        "trista",
+        "za",
+        "autobus",
+        "za",
+        "karte",
+        "smo",
+        "kupili"
+      ],
+      "explanation": "Два za: karte za autobus — билеты на автобус, za trista pedeset dinara — за триста пятьдесят динаров."
+    },
+    {
+      "id": "k71e19",
+      "type": "choice",
+      "prompt": "Магазин закрывается в восемь. — Prodavnica se ___ u osam.",
+      "options": [
+        "zatvara",
+        "zatvarati",
+        "zatvaraju"
+      ],
+      "answer": "zatvara",
+      "explanation": "Prodavnica — она: zatvara se.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k71e20",
+      "type": "choice",
+      "prompt": "Koliko je dvjesta i trista?",
+      "options": [
+        "petsto",
+        "pedeset",
+        "dvjesta trideset"
+      ],
+      "answer": "petsto",
+      "explanation": "200 + 300 = 500.",
+      "label": "Сосчитай"
+    },
+    {
+      "id": "k71e21",
+      "type": "word_bank",
+      "prompt": "Tašnu sam kupila za dvjesta eura.",
+      "answer": "Я купила сумочку за двести евро.",
+      "bank": [
+        "евро",
+        "двести",
+        "за",
+        "сумочку",
+        "купила",
+        "я"
+      ],
+      "explanation": "za dvjesta eura — за двести евро: так говорят о цене."
+    },
+    {
+      "id": "k71e22",
+      "type": "word_bank",
+      "prompt": "Мы заплатили пятьсот евро за квартиру.",
+      "answer": "Platili smo petsto eura za stan.",
+      "bank": [
+        "stan",
+        "za",
+        "eura",
+        "petsto",
+        "smo",
+        "platili"
+      ],
+      "byEar": true,
+      "explanation": "za stan — за квартиру: за что платят — тоже za."
+    },
+    {
+      "id": "k71e23",
+      "type": "choice",
+      "prompt": "— Koliko si platila tašnu?\n— Trista eura, ali je lijepa.\n\nСколько стоила сумочка?",
+      "options": [
+        "300 евро",
+        "30 евро",
+        "3 евро"
+      ],
+      "answer": "300 евро",
+      "explanation": "trista — триста, а trideset — тридцать.",
+      "label": "Мини-диалог"
+    },
+    {
+      "id": "k71e24",
+      "type": "choice",
+      "prompt": "В магазине тебе понравилось пальто, но оно стоит пятьсот евро. Что скажешь?",
+      "options": [
+        "Petsto eura? Skupo!",
+        "Petsto eura? Jeftino!",
+        "Pet eura? Skupo!"
+      ],
+      "answer": "Petsto eura? Skupo!",
+      "explanation": "petsto — пятьсот, skupo — дорого.",
+      "label": "Что скажешь?"
+    },
+    {
+      "id": "k71e25",
+      "type": "speaking",
+      "phrase": "Kupila sam novu tašnu. Platila sam sto dvadeset pet eura.",
+      "translation": "Я купила новую сумочку. Заплатила сто двадцать пять евро."
+    },
+    {
+      "id": "k71e26",
+      "type": "speaking",
+      "phrase": "Kupili smo karte za autobus za trista pedeset dinara.",
+      "translation": "Мы купили билеты на автобус за триста пятьдесят динаров."
+    },
+    {
+      "id": "k71e27",
+      "type": "repeat",
+      "phrase": "Sto, dvjesta, trista, četiristo, petsto.",
+      "translation": "Сто, двести, триста, четыреста, пятьсот."
+    }
+  ],
+  "words": [
+    {
+      "me": "sto",
+      "ru": "сто"
+    },
+    {
+      "me": "dvjesta",
+      "ru": "двести"
+    },
+    {
+      "me": "trista",
+      "ru": "триста"
+    },
+    {
+      "me": "četiristo",
+      "ru": "четыреста"
+    },
+    {
+      "me": "petsto",
+      "ru": "пятьсот"
+    },
+    {
+      "me": "tašna",
+      "ru": "сумочка"
+    },
+    {
+      "me": "kupiti",
+      "ru": "купить"
+    },
+    {
+      "me": "platiti",
+      "ru": "заплатить"
+    },
+    {
+      "me": "dinar",
+      "ru": "динар"
+    },
+    {
+      "me": "karta",
+      "ru": "билет"
+    }
+  ]
+}
