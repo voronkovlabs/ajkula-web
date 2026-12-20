@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- A check of Safari's speech recognition on an iPhone or an iPad (WebKit bug
+     321436), README "Safari". Not linked from the app and not in the APK:
+     tools/site.sh puts it at ajkula.me/mic.html. It never cuts a recognition
+     before the last step, and reports times and counts, never the words. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Проверка микрофона · Ajkula</title>
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0b121e; color: #e8edf5; font: 17px/1.45 -apple-system, system-ui, sans-serif }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px }
+  h1 { font-size: 24px; margin: 0 0 12px }
+  #step { color: #f0b040; font-size: 14px; min-height: 20px }
+  #big { font-size: 34px; font-weight: 600; line-height: 1.2; margin: 20px 0 6px; min-height: 42px }
+  #sub { color: #a9b6ca; min-height: 52px }
+  button { width: 100%; padding: 16px; border: 0; border-radius: 14px; background: #f0b040; color: #14100a; font: 600 18px system-ui; margin-top: 16px }
+  button.second { background: #1c2740; color: #e8edf5 }
+  input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #2b3a58; background: #141d30; color: #e8edf5; font-size: 17px; margin-top: 12px }
+  pre { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; color: #8fa0ba; background: #101829; border-radius: 12px; padding: 12px }
+  ul { padding-left: 20px } [hidden] { display: none }
+</style>
+</head>
+<body><main>
+  <h1>Проверка микрофона</h1>
+  <div id="intro">
+    <p>Займёт около пяти минут. Страница будет показывать короткие фразы, а ты читай их вслух.</p>
+    <ul>
+      <li>Сначала <b>полностью закрой Safari</b> (смахни его из списка программ) и открой эту страницу заново.</li>
+      <li>Открывай именно в Safari, не внутри Telegram.</li>
+      <li>Не блокируй экран и не переключайся, пока идёт проверка.</li>
+      <li>Когда написано «Молчи», просто жди, даже если долго.</li>
+    </ul>
+  </div>
+  <div id="step"></div>
+  <div id="big"></div>
+  <div id="sub"></div>
+  <button id="go">Начать</button>
+  <div id="send" hidden>
+    <input id="model" placeholder="Модель и версия iOS, например iPhone 15, iOS 27.2" autocomplete="off" maxlength="120">
+    <button id="post">Отправить отчёт</button>
+    <button id="copy" class="second">Скопировать отчёт</button>
+    <p id="sent"></p>
+    <p style="color:#a9b6ca">В отчёте время событий, число слов и версия браузера. Твоего голоса и самих слов в нём нет:</p>
+    <pre id="report"></pre>
+  </div>
+</main>
+<script>
+'use strict'
+const $ = (id) => document.getElementById(id)
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition
+const PHRASES = {
+  vece: ['Dobro veče', 'добро вече', /ve[cč]e/], dan: ['Dobar dan', 'добар дан', /dan/],
+  hvala: ['Hvala lijepo', 'хвала лиепо', /hvala/], noc: ['Laku noć', 'лаку ноч', /no[cć]/],
+  molim: ['Molim vas', 'молим вас', /molim/], jutro: ['Dobro jutro', 'добро ютро', /jutro/],
+}
+// Longest waits, seconds: for the mic, for a phrase, for Safari to end by itself
+// (after words; after none).
+const WAIT_MIC = 10, WAIT_PHRASE = 12, WAIT_END = 75, WAIT_DEAF = 30
+const t0 = performance.now()
+const log = [], sums = []
+const now = () => (performance.now() - t0) / 1000
+const note = (s) => { log.push(now().toFixed(2) + ' ' + s) }
+const sleep = (s) => new Promise((ok) => setTimeout(ok, s * 1000))
+const until = async (fn, s) => { const end = now() + s; while (!fn() && now() < end) await sleep(0.05); return !!fn() }
+const show = (big, sub) => { $('big').textContent = big; $('sub').textContent = sub || '' }
+const press = (label) => new Promise((ok) => { const b = $('go'); b.textContent = label; b.hidden = false; b.onclick = () => { b.hidden = true; b.onclick = null; ok() } })
+document.addEventListener('visibilitychange', () => note('страница ' + (document.hidden ? 'скрыта' : 'видна')))
+
+// A second of a quiet tone through <audio>, as the app plays its recorded
+// voice: only the playing matters here, and a tone has no words to be heard.
+function tone(seconds, volume) {
+  const rate = 8000, n = Math.round(rate * seconds), b = new Uint8Array(44 + n), v = new DataView(b.buffer)
+  const tag = (at, s) => { for (let i = 0; i < 4; i++) b[at + i] = s.charCodeAt(i) }
+  tag(0, 'RIFF'); v.setUint32(4, 36 + n, true); tag(8, 'WAVE'); tag(12, 'fmt '); v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate, true)
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); tag(36, 'data'); v.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) b[44 + i] = 128 + Math.round(volume * 60 * Math.sin(2 * Math.PI * 440 * i / rate))
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))
+}
+const player = new Audio()
+const unlock = () => { player.src = tone(0.1, 0); player.play().catch((e) => note('плеер: ' + e.name)) }
+async function playTone() {
+  let over = false
+  player.onended = () => { over = true }
+  player.src = tone(1.2, 1)
+  note('звук')
+  try { await player.play() } catch (e) { note('звук не играет: ' + e.name); return }
+  note('звук ' + (await until(() => over, 4) ? 'кончился' : 'завис'))
+}
+
+function cue(aloud) {
+  return new Promise((ok) => {
+    const s = window.speechSynthesis
+    if (!s) { note('голоса нет'); ok(); return }
+    const u = new SpeechSynthesisUtterance('Slušam')
+    let over = false
+    const done = (why) => { if (!over) { over = true; clearTimeout(late); note('сигнал: ' + why); ok() } }
+    const late = setTimeout(() => { s.cancel(); done('завис') }, 3000)
+    u.lang = 'hr-HR'; u.volume = aloud ? 1 : 0
+    u.onend = () => done('конец'); u.onerror = (e) => done('ошибка ' + (e.error || ''))
+    note('сигнал ' + (aloud ? 'вслух' : 'беззвучно'))
+    s.cancel(); s.speak(u)
+  })
+}
+
+/** One recognition; live until it ends by itself. */
+function listen(n) {
+  const r = new Rec(), s = { n, r, open: false, ended: false, text: '', results: 0, error: '', lastAt: 0 }
+  r.lang = 'hr-HR'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false
+  for (const e of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'])
+    r['on' + e] = () => { note('#' + n + ' ' + e); if (e === 'audiostart') s.open = true }
+  r.onresult = (e) => {
+    const all = Array.from(e.results)
+    s.open = true; s.results++; s.lastAt = now()
+    s.text = all.map((x) => x[0].transcript).join(' ').toLowerCase()
+    note('#' + n + ' слов ' + s.text.split(/\s+/).filter(Boolean).length + ', частей ' + all.length + (all[all.length - 1].isFinal ? ', итог' : ''))
+  }
+  r.onerror = (e) => { s.error = [e.error, e.message].filter(Boolean).join(': '); note('#' + n + ' ошибка ' + s.error) }
+  r.onend = () => { s.ended = true; note('#' + n + ' конец') }
+  note('#' + n + ' старт')
+  try { r.start() } catch (e) { s.ended = true; s.error = e.name; note('#' + n + ' не запустилась: ' + e.name) }
+  return s
+}
+
+/** Shows a phrase and waits for it; the answer is what came of it. */
+async function say(s, key) {
+  const [text, read, re] = PHRASES[key], had = s.results, since = now()
+  if (s.ended) { note('#' + s.n + ' «' + text + '»: запись уже кончилась'); return 'запись уже кончилась' }
+  show(text, 'Прочитай вслух: «' + read + '»')
+  note('#' + s.n + ' скажи «' + text + '»')
+  await until(() => s.ended || (s.results > had && re.test(s.text)), WAIT_PHRASE)
+  // Heard something else, or the same words came anew: still heard.
+  const what = s.results > had ? (re.test(s.text) ? 'верно' : 'другие слова') + ' за ' + (s.lastAt - since).toFixed(1) + ' с' : s.ended ? 'запись кончилась' : 'ГЛУХО'
+  note('#' + s.n + ' «' + text + '»: ' + what)
+  show('Молчи', '')
+  return what
+}
+
+/** Waits for Safari to end by itself; null if it has not. */
+async function ownEnd(s) {
+  const from = s.lastAt || now(), stop = now() + (s.results ? WAIT_END : WAIT_DEAF)
+  while (!s.ended && now() < stop) { show('Молчи', 'Жду, пока Safari закончит сам. Не дольше ' + Math.ceil(stop - now()) + ' с'); await sleep(0.2) }
+  return s.ended ? now() - from : null
+}
+
+async function open(n, aloud) {
+  show('Подожди…', 'Сейчас можно будет говорить. Если Safari спросит про микрофон, разреши')
+  await cue(aloud)
+  const s = listen(n)
+  // The first one may be waiting for the person to allow the mic.
+  await until(() => s.open || s.ended, n === 1 ? 60 : WAIT_MIC)
+  return s
+}
+
+async function run() {
+  let aloud = false
+  // Each: phrases to say one after another within one recognition; '♪' plays our sound.
+  const plan = [['vece'], ['dan', 'hvala', 'noc'], ['molim', '♪', 'jutro'], ['vece'], ['dan']]
+  for (let i = 0; i < plan.length; i++) {
+    const n = i + 1
+    $('step').textContent = 'Шаг ' + n + ' из ' + plan.length
+    show(n === 1 ? 'Готов?' : 'Дальше', 'После нажатия появится фраза. Читай её вслух сразу')
+    await press(n === 1 ? 'Поехали' : 'Дальше')
+    if (n === 1) unlock()
+    const s = await open(n, aloud), got = []
+    for (const p of plan[i]) {
+      if (p === '♪') { show('Молчи', 'Сейчас пискнет'); await playTone(); await sleep(0.5) }
+      else { got.push(PHRASES[p][0] + ' — ' + await say(s, p)); await sleep(1.5) }
+    }
+    let end = await ownEnd(s)
+    let line = n + '. сигнал ' + (aloud ? 'вслух' : 'беззвучный') + (plan[i].includes('♪') ? ', звук посередине' : '') + ': ' + got.join('; ')
+    if (end === null) {
+      line += '; сама НЕ кончилась за ' + (s.results ? WAIT_END : WAIT_DEAF) + ' с'
+      // It does not end by itself: can it serve more phrases, and our sound between?
+      if (s.results) {
+        const more = []
+        for (const p of ['hvala', 'noc', '♪', 'molim']) {
+          if (p === '♪') { show('Молчи', 'Сейчас пискнет'); await playTone(); await sleep(0.5); more.push('звук') }
+          else { more.push(PHRASES[p][0] + ' — ' + await say(s, p)); await sleep(1.5) }
+        }
+        line += '; в той же записи дальше: ' + more.join('; ')
+      }
+      line += '; ОБОРВАНА'
+      note('#' + n + ' ОБРЫВ')
+      s.r.abort()
+      await until(() => s.ended, 3)
+      // After a cut the next ones are expected deaf: one more step shows it.
+      if (i + 2 < plan.length) plan.splice(i + 1, plan.length, ['dan'])
+    } else line += '; сама кончилась через ' + end.toFixed(1) + ' с после последнего слова' + (s.error ? ' (' + s.error + ')' : '')
+    sums.push(line)
+    if (s.results === 0) aloud = true // deaf with a silent cue: is an audible one better?
+  }
+}
+
+function report() {
+  const type = navigator.audioSession && navigator.audioSession.type
+  return ['Проверка микрофона, страница 1', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints + ', audioSession ' + (type || 'нет') + (navigator.standalone ? ', с экрана «Домой»' : ''), '', ...sums, '', ...log].join('\n')
+}
+
+async function main() {
+  if (!Rec) { $('intro').hidden = true; $('go').hidden = true; show('Не выйдет здесь', 'В этом браузере нет распознавания речи. Открой страницу в Safari: ajkula.me/mic.html'); return }
+  await press('Начать')
+  $('intro').hidden = true
+  try { await run() } catch (e) { note('СБОЙ СТРАНИЦЫ ' + e); sums.push('проверка прервалась: ' + e) }
+  $('step').textContent = ''
+  show('Готово, спасибо!', 'Впиши модель и версию iOS и отправь отчёт')
+  $('report').textContent = report()
+  $('send').hidden = false
+  $('post').onclick = async () => {
+    const b = $('post'), model = $('model').value.trim()
+    b.disabled = true; $('sent').textContent = 'Отправляю…'
+    try {
+      const r = await fetch('https://ajkula-feedback.svoronkov.workers.dev/issue', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: '[микрофон] ' + (model || 'модель не указана'), body: '```\n' + (model + '\n' + report()).replace(/```/g, '') + '\n```', labels: ['заметка', 'сайт'] }),
+      })
+      const d = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(d.error || 'ответ ' + r.status)
+      $('sent').textContent = 'Отправлено, спасибо!'; b.hidden = true
+    } catch (e) { b.disabled = false; $('sent').textContent = 'Не отправилось (' + e.message + '). Попробуй ещё раз или скопируй отчёт и пришли сообщением.' }
+  }
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('model').value.trim() + '\n' + report()); $('sent').textContent = 'Скопировано' } catch { $('sent').textContent = 'Не скопировалось: выдели текст ниже' }
+  }
+}
+main()
+</script>
+</body></html>
