@@ -121,7 +121,7 @@ function listen(n) {
     note('#' + n + ' слов ' + s.text.split(/\s+/).filter(Boolean).length + ', частей ' + all.length + (all[all.length - 1].isFinal ? ', итог' : ''))
   }
   r.onerror = (e) => { s.error = [e.error, e.message].filter(Boolean).join(': '); note('#' + n + ' ошибка ' + s.error) }
-  r.onend = () => { s.ended = true; note('#' + n + ' конец') }
+  r.onend = () => { s.ended = true; s.endAt = now(); note('#' + n + ' конец') }
   note('#' + n + ' старт')
   try { r.start() } catch (e) { s.ended = true; s.error = e.name; note('#' + n + ' не запустилась: ' + e.name) }
   return s
@@ -145,7 +145,7 @@ async function say(s, key) {
 async function ownEnd(s) {
   const from = s.lastAt || now(), stop = now() + (s.results ? WAIT_END : WAIT_DEAF)
   while (!s.ended && now() < stop) { show('Молчи', 'Жду, пока Safari закончит сам. Не дольше ' + Math.ceil(stop - now()) + ' с'); await sleep(0.2) }
-  return s.ended ? now() - from : null
+  return s.ended ? Math.max(0, (s.endAt || now()) - from) : null
 }
 
 async function open(n, aloud) {
@@ -199,7 +199,7 @@ async function run() {
 
 function report() {
   const type = navigator.audioSession && navigator.audioSession.type
-  return ['Проверка микрофона, страница 1', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints + ', audioSession ' + (type || 'нет') + (navigator.standalone ? ', с экрана «Домой»' : ''), '', ...sums, '', ...log].join('\n')
+  return ['Проверка микрофона, страница 2', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints + ', audioSession ' + (type || 'нет') + (navigator.standalone ? ', с экрана «Домой»' : ''), '', ...sums, '', ...log].join('\n')
 }
 
 async function main() {
