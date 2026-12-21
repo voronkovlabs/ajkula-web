@@ -3,6 +3,96 @@
   "title": "Bilo, bili, bile, bila",
   "exercises": [
     {
+      "id": "k30a01",
+      "type": "article",
+      "title": "Акулья стая: on, ona, ono",
+      "lead": "Смотри на конец слова. Местоимение кончается так же, как слово, которое оно заменяет.",
+      "chain": [
+        "-i → oni",
+        "-e → one",
+        "-a → ona"
+      ],
+      "notes": [
+        "Род у слова, а не у животного. Одна и та же акула по-черногорски бывает ajkula (женский род, ona) и morski pas, «морская собака» (мужской род, on).",
+        "На картинках род видно по одежде: в штанах — мужской, в платье — женский, почтальон с письмом — средний."
+      ],
+      "columns": [
+        "мужской",
+        "женский",
+        "средний"
+      ],
+      "rows": [
+        {
+          "label": "одна",
+          "cells": [
+            {
+              "picture": "articles/zamjenice/morski-pas.webp",
+              "pron": "on",
+              "noun": "morski pas",
+              "end": 0,
+              "note": "без окончания"
+            },
+            {
+              "picture": "articles/zamjenice/ajkula.webp",
+              "pron": "ona",
+              "noun": "ajkula",
+              "end": 1,
+              "note": "на -a"
+            },
+            {
+              "picture": "articles/zamjenice/pismo.webp",
+              "pron": "ono",
+              "noun": "pismo",
+              "end": 1,
+              "note": "на -o"
+            }
+          ]
+        },
+        {
+          "label": "много",
+          "cells": [
+            {
+              "picture": "articles/zamjenice/morski-psi.webp",
+              "pron": "oni",
+              "noun": "morski psi",
+              "end": 1,
+              "note": "на -i"
+            },
+            {
+              "picture": "articles/zamjenice/ajkule.webp",
+              "pron": "one",
+              "noun": "ajkule",
+              "end": 1,
+              "note": "на -e"
+            },
+            {
+              "picture": "articles/zamjenice/pisma.webp",
+              "pron": "ona",
+              "noun": "pisma",
+              "end": 1,
+              "note": "на -a"
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "picture": "articles/zamjenice/mjesovito.webp",
+          "tag": "Ловушка 1",
+          "title": "Смешанная стая — oni",
+          "text": "Хватит одного on в штанах, и вся стая уже oni.",
+          "example": "Marko i Milena? Oni su ovdje."
+        },
+        {
+          "picture": "articles/zamjenice/pisma.webp",
+          "tag": "Ловушка 2",
+          "title": "ona бывает дважды",
+          "text": "ona — «она» (ajkula), и ona — «они» о словах среднего рода (pisma).",
+          "example": "Gdje su pisma? Ona su na stolu."
+        }
+      ]
+    },
+    {
       "id": "k30e01",
       "type": "choice",
       "label": "Новое слово",
