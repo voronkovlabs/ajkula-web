@@ -3,6 +3,80 @@
   "title": "Он, она и животные",
   "exercises": [
     {
+      "id": "k02a01",
+      "type": "article",
+      "title": "Конец слова подскажет: on или ona",
+      "lead": "Смотри на последнюю букву слова. Кончается на согласную — это on. Кончается на -a — это ona.",
+      "chain": [
+        "согласная → on",
+        "-a → ona"
+      ],
+      "columns": [
+        "on",
+        "ona"
+      ],
+      "rows": [
+        {
+          "label": "люди",
+          "cells": [
+            {
+              "picture": "pictures/dečak.webp",
+              "pron": "on",
+              "noun": "dječak",
+              "end": 0,
+              "nounEnd": 1,
+              "note": "на согласную"
+            },
+            {
+              "picture": "pictures/devojčica.webp",
+              "pron": "ona",
+              "noun": "djevojčica",
+              "end": 1,
+              "nounEnd": 1,
+              "note": "на -a"
+            }
+          ]
+        },
+        {
+          "label": "животные",
+          "cells": [
+            {
+              "picture": "pictures/pas.webp",
+              "pron": "on",
+              "noun": "pas",
+              "end": 0,
+              "nounEnd": 1,
+              "note": "на согласную"
+            },
+            {
+              "picture": "pictures/mačka.webp",
+              "pron": "ona",
+              "noun": "mačka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": "на -a"
+            }
+          ]
+        }
+      ],
+      "jump": {
+        "ru": "Он — мальчик",
+        "picture": "articles/k01/skok.webp",
+        "me": "On je dječak",
+        "mark": "je",
+        "note": "Тире снова превращается в слово. Для on и ona — это je."
+      },
+      "traps": [
+        {
+          "picture": "articles/k02/kot.webp",
+          "tag": "Ловушка",
+          "title": "Кот — тоже ona",
+          "text": "Pas — это и пёс, и собака, но всегда on. Mačka — и кошка, и кот, но всегда ona: слово кончается на -a.",
+          "example": "Ona je mačka."
+        }
+      ]
+    },
+    {
       "id": "k02e01",
       "type": "choice",
       "label": "Новое слово",
