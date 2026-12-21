@@ -3,6 +3,63 @@
   "title": "Я, ты и магазин",
   "exercises": [
     {
+      "id": "k01a01",
+      "type": "article",
+      "title": "Тире превращается в sam",
+      "lead": "По-русски говорят «я — женщина», и между словами пусто. По-черногорски на месте тире выпрыгивает слово.",
+      "jump": {
+        "ru": "Я — женщина",
+        "picture": "articles/k01/skok.webp",
+        "me": "Ja sam žena",
+        "mark": "sam",
+        "note": "Где у нас тире — там у них акула."
+      },
+      "cards": [
+        {
+          "picture": "articles/zamjenice/ajkula.webp",
+          "head": "ja sam",
+          "mark": "sam",
+          "text": "Ja sam žena.",
+          "ru": "Я женщина.",
+          "gender": 1
+        },
+        {
+          "picture": "articles/k01/muskarac.webp",
+          "head": "ti si",
+          "mark": "si",
+          "text": "Ti si muškarac.",
+          "ru": "Ты мужчина.",
+          "gender": 0
+        }
+      ],
+      "traps": [
+        {
+          "picture": "articles/k01/skok.webp",
+          "tag": "Ловушка",
+          "title": "Без глагола-связки нельзя",
+          "wrong": "Ja žena.",
+          "text": "— так не говорят.",
+          "example": "Ja sam žena."
+        },
+        {
+          "picture": "articles/k01/letopisac.webp",
+          "tag": "Старинная подсказка",
+          "title": "Ты это уже слышал",
+          "text": "Это то же «быть», что в старом русском:",
+          "pairs": [
+            [
+              "азъ есмь",
+              "ja sam"
+            ],
+            [
+              "иже еси на небеси",
+              "ti si"
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "k01e01",
       "type": "choice",
       "label": "Новое слово",
