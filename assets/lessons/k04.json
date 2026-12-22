@@ -3,6 +3,67 @@
   "title": "Они, взрослые и животные",
   "exercises": [
     {
+      "id": "k04a01",
+      "type": "article",
+      "title": "Хвост как у слова",
+      "lead": "",
+      "columns": [
+        "on",
+        "ona"
+      ],
+      "rows": [
+        {
+          "label": "красивый",
+          "cells": [
+            {
+              "picture": "pictures/otac.webp",
+              "pron": "lijep",
+              "noun": "otac",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/majka.webp",
+              "pron": "lijepa",
+              "noun": "majka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "умный",
+          "cells": [
+            {
+              "picture": "pictures/pas.webp",
+              "pron": "pametan",
+              "noun": "pas",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/mačka.webp",
+              "pron": "pametna",
+              "noun": "mačka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "jump": {
+        "ru": "Они — взрослые",
+        "picture": "articles/k01/skok.webp",
+        "me": "Oni su odrasli",
+        "mark": "su",
+        "note": "Для oni тире превращается в su."
+      }
+    },
+    {
       "id": "k04e01",
       "type": "choice",
       "label": "Новое слово",
