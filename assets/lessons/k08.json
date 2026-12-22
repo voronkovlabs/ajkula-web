@@ -3,6 +3,88 @@
   "title": "Дерево растёт, кошка спит. Gdje si?",
   "exercises": [
     {
+      "id": "k08a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "один",
+        "много"
+      ],
+      "columnTones": [
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "label": "я → мы",
+          "cells": [
+            {
+              "picture": "articles/k08/spavam.webp",
+              "pron": "spavam",
+              "noun": "как jedem",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k08/spavamo.webp",
+              "pron": "spavamo",
+              "noun": "как jedemo",
+              "end": 2,
+              "nounEnd": 2,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "ты → вы",
+          "cells": [
+            {
+              "picture": "articles/k08/spavas.webp",
+              "pron": "spavaš",
+              "noun": "как jedeš",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k08/spavate.webp",
+              "pron": "spavate",
+              "noun": "как jedete",
+              "end": 2,
+              "nounEnd": 2,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "он → они",
+          "cells": [
+            {
+              "picture": "articles/k08/spava.webp",
+              "pron": "spava",
+              "noun": "как jede",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k08/spavaju.webp",
+              "pron": "spavaju",
+              "noun": "как jedu",
+              "end": 2,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "Только вместо e — a: jedem → spavam."
+      ]
+    },
+    {
       "id": "k08e01",
       "type": "choice",
       "label": "Новое слово",

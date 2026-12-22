@@ -1,0 +1,321 @@
+{
+ "k31e01": {
+  "sum": {
+   "terms": [
+    {
+     "w": "pas",
+     "g": 0,
+     "pic": "pas"
+    },
+    {
+     "w": "mačka",
+     "g": 1,
+     "pic": "mačka"
+    }
+   ],
+   "result": {
+    "w": "bili",
+    "g": 0
+   }
+  }
+ },
+ "k31e02": {
+  "sum": {
+   "terms": [
+    {
+     "w": "mačka",
+     "g": 1,
+     "pic": "mačka"
+    },
+    {
+     "w": "kornjača",
+     "g": 1,
+     "pic": "kornjača"
+    }
+   ],
+   "result": {
+    "w": "bile",
+    "g": 1
+   }
+  }
+ },
+ "k31e03": {
+  "sum": {
+   "terms": [
+    {
+     "w": "dječak",
+     "g": 0,
+     "pic": "dečak"
+    },
+    {
+     "w": "djevojčica",
+     "g": 1,
+     "pic": "devojčica"
+    }
+   ],
+   "result": {
+    "w": "bili",
+    "g": 0
+   }
+  }
+ },
+ "k31e04": {
+  "sum": {
+   "terms": [
+    {
+     "w": "ona",
+     "g": 1,
+     "pic": "žena"
+    },
+    {
+     "w": "ona",
+     "g": 1,
+     "pic": "žena"
+    }
+   ],
+   "result": {
+    "w": "bile",
+    "g": 1
+   }
+  },
+  "marks": [
+   {
+    "w": "bile",
+    "g": 1
+   }
+  ]
+ },
+ "k31e05": {
+  "sum": {
+   "terms": [
+    {
+     "w": "ja",
+     "g": 1,
+     "pic": "žena"
+    },
+    {
+     "w": "sestra",
+     "g": 1,
+     "pic": "sestra"
+    }
+   ],
+   "result": {
+    "w": "bile",
+    "g": 1
+   }
+  },
+  "marks": [
+   {
+    "w": "сестрой",
+    "g": 1
+   }
+  ]
+ },
+ "k31e06": {
+  "sum": {
+   "terms": [
+    {
+     "w": "ja",
+     "g": 3
+    },
+    {
+     "w": "brat",
+     "g": 0,
+     "pic": "brat"
+    }
+   ],
+   "result": {
+    "w": "bili",
+    "g": 0
+   }
+  },
+  "marks": [
+   {
+    "w": "братом",
+    "g": 0
+   }
+  ]
+ },
+ "k31e08": {
+  "order": [
+   {
+    "w": "Juče"
+   },
+   {
+    "w": "sam",
+    "g": 4
+   },
+   {
+    "w": "bila"
+   },
+   {
+    "w": "u gradu"
+   }
+  ],
+  "marks": []
+ },
+ "k31e17": {
+  "map": [
+   {
+    "from": "petak",
+    "to": "u petak",
+    "g": 0
+   },
+   {
+    "from": "subota",
+    "to": "u subotu",
+    "g": 1,
+    "end": 1
+   },
+   {
+    "from": "kafa",
+    "to": "kafu",
+    "g": 1,
+    "end": 1
+   }
+  ],
+  "marks": [
+   {
+    "w": "petak",
+    "g": 0
+   }
+  ]
+ },
+ "k31e18": {
+  "map": [
+   {
+    "from": "petak",
+    "to": "u petak",
+    "g": 0
+   },
+   {
+    "from": "subota",
+    "to": "u subotu",
+    "g": 1,
+    "end": 1
+   },
+   {
+    "from": "kafa",
+    "to": "kafu",
+    "g": 1,
+    "end": 1
+   }
+  ],
+  "marks": [],
+  "fill": 1
+ },
+ "k31e20": {
+  "map": [
+   {
+    "from": "ti",
+    "to": "pošalji",
+    "g": 4,
+    "end": 1
+   },
+   {
+    "from": "vi",
+    "to": "pošaljite",
+    "g": 4,
+    "end": 2
+   },
+   {
+    "from": "da + ja",
+    "to": "pošaljem",
+    "g": 4,
+    "end": 1
+   }
+  ],
+  "marks": []
+ },
+ "k31e22": {
+  "map": [
+   {
+    "from": "ti",
+    "to": "pošalji",
+    "g": 4,
+    "end": 1
+   },
+   {
+    "from": "vi",
+    "to": "pošaljite",
+    "g": 4,
+    "end": 2
+   },
+   {
+    "from": "da + ja",
+    "to": "pošaljem",
+    "g": 4,
+    "end": 1
+   }
+  ],
+  "marks": [
+   {
+    "w": "pošaljem",
+    "g": 4
+   }
+  ]
+ },
+ "k31e24": {
+  "map": [
+   {
+    "from": "moja",
+    "to": "moju",
+    "g": 1,
+    "end": 1
+   },
+   {
+    "from": "svoja",
+    "to": "svoju",
+    "g": 1,
+    "end": 1
+   }
+  ],
+  "marks": [
+   {
+    "w": "svoju",
+    "g": 1
+   }
+  ]
+ },
+ "k31e25": {
+  "map": [
+   {
+    "from": "moja",
+    "to": "moju",
+    "g": 1,
+    "end": 1
+   },
+   {
+    "from": "svoja",
+    "to": "svoju",
+    "g": 1,
+    "end": 1
+   }
+  ],
+  "marks": []
+ },
+ "k31e26": {
+  "map": [
+   {
+    "from": "ti",
+    "to": "pošalji",
+    "g": 4,
+    "end": 1
+   },
+   {
+    "from": "vi",
+    "to": "pošaljite",
+    "g": 4,
+    "end": 2
+   },
+   {
+    "from": "da + ja",
+    "to": "pošaljem",
+    "g": 4,
+    "end": 1
+   }
+  ],
+  "marks": [],
+  "fill": 4
+ }
+}
