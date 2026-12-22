@@ -3,6 +3,85 @@
   "title": "Акула, черепаха и яблоко",
   "exercises": [
     {
+      "id": "k05a01",
+      "type": "article",
+      "title": "Хвост — как у связки",
+      "lead": "",
+      "columns": [
+        "один",
+        "много"
+      ],
+      "columnTones": [
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "label": "я → мы",
+          "cells": [
+            {
+              "picture": "articles/k05/jedem.webp",
+              "pron": "jedem",
+              "noun": "как sam",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k05/jedemo.webp",
+              "pron": "jedemo",
+              "noun": "как smo",
+              "end": 2,
+              "nounEnd": 2,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "ты → вы",
+          "cells": [
+            {
+              "picture": "articles/k05/jedes.webp",
+              "pron": "jedeš",
+              "noun": "как si",
+              "end": 1,
+              "nounEnd": 2,
+              "note": ""
+            },
+            {
+              "picture": "articles/k05/jedete.webp",
+              "pron": "jedete",
+              "noun": "как ste",
+              "end": 2,
+              "nounEnd": 2,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "он → они",
+          "cells": [
+            {
+              "picture": "articles/k05/jede.webp",
+              "pron": "jede",
+              "noun": "как je",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k05/jedu.webp",
+              "pron": "jedu",
+              "noun": "как su",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "k05e01",
       "type": "choice",
       "label": "Новое слово",
