@@ -3,6 +3,88 @@
   "title": "Кошки варят похлёбку. Je li bilo ukusno?",
   "exercises": [
     {
+      "id": "k15a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "da",
+        "ne"
+      ],
+      "columnTones": [
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "label": "мы",
+          "cells": [
+            {
+              "picture": "articles/k12/macke.webp",
+              "pron": "mi smo",
+              "noun": "mačke",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k12/psi.webp",
+              "pron": "mi nismo",
+              "noun": "mačke",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        },
+        {
+          "label": "вы",
+          "cells": [
+            {
+              "picture": "articles/k10/ajkula2.webp",
+              "pron": "vi ste",
+              "noun": "ajkule",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k15/kornjace.webp",
+              "pron": "vi niste",
+              "noun": "ajkule",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        },
+        {
+          "label": "они",
+          "cells": [
+            {
+              "picture": "articles/k12/ljudi.webp",
+              "pron": "oni su",
+              "noun": "ljudi",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k15/puzevi.webp",
+              "pron": "oni nisu",
+              "noun": "ljudi",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "k15e01",
       "type": "choice",
       "label": "Новый глагол",

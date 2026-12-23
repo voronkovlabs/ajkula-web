@@ -3,6 +3,91 @@
   "title": "Igram sa prijateljem. Laku noć!",
   "exercises": [
     {
+      "id": "k16a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "da",
+        "ne"
+      ],
+      "columnTones": [
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "label": "я",
+          "cells": [
+            {
+              "picture": "pictures/kompjuter.webp",
+              "pron": "ja imam",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k16/bez-kompjuter.webp",
+              "pron": "ja nemam",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ne"
+            }
+          ]
+        },
+        {
+          "label": "ты",
+          "cells": [
+            {
+              "picture": "pictures/auto.webp",
+              "pron": "ti imaš",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k16/bez-auto.webp",
+              "pron": "ti nemaš",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ne"
+            }
+          ]
+        },
+        {
+          "label": "он",
+          "cells": [
+            {
+              "picture": "pictures/avion.webp",
+              "pron": "on ima",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k16/bez-avion.webp",
+              "pron": "on nema",
+              "noun": "",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ne"
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "ne + imam = nemam"
+      ]
+    },
+    {
       "id": "k16e01",
       "type": "choice",
       "label": "Новая форма",
