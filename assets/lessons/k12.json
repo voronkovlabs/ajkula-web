@@ -3,6 +3,105 @@
   "title": "Свинья и три поросёнка. Doviđenja!",
   "exercises": [
     {
+      "id": "k12a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "oni",
+        "one"
+      ],
+      "rows": [
+        {
+          "label": "большие",
+          "cells": [
+            {
+              "picture": "articles/k12/veliki-prozori.webp",
+              "pron": "veliki",
+              "noun": "prozori",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k12/velike-svinje.webp",
+              "pron": "velike",
+              "noun": "svinje",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "маленькие",
+          "cells": [
+            {
+              "picture": "articles/k12/mali-prozori.webp",
+              "pron": "mali",
+              "noun": "prozori",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k12/male-svinje.webp",
+              "pron": "male",
+              "noun": "svinje",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "мои",
+          "cells": [
+            {
+              "picture": "articles/k12/psi.webp",
+              "pron": "moji",
+              "noun": "psi",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k12/sestre.webp",
+              "pron": "moje",
+              "noun": "sestre",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "наши",
+          "cells": [
+            {
+              "picture": "articles/k12/ljudi.webp",
+              "pron": "naši",
+              "noun": "ljudi",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k12/macke.webp",
+              "pron": "naše",
+              "noun": "mačke",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "moje pivo — моё, moje sestre — мои."
+      ]
+    },
+    {
       "id": "k12e01",
       "type": "choice",
       "label": "Новое слово",
