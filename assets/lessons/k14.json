@@ -3,6 +3,91 @@
   "title": "Nisam, nisi, nije. Polako!",
   "exercises": [
     {
+      "id": "k14a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "da",
+        "ne"
+      ],
+      "columnTones": [
+        3,
+        4
+      ],
+      "rows": [
+        {
+          "label": "я",
+          "cells": [
+            {
+              "picture": "pictures/pas.webp",
+              "pron": "ja sam",
+              "noun": "pas",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/mačka.webp",
+              "pron": "ja nisam",
+              "noun": "pas",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        },
+        {
+          "label": "ты",
+          "cells": [
+            {
+              "picture": "pictures/prase.webp",
+              "pron": "ti si",
+              "noun": "prase",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/kornjača.webp",
+              "pron": "ti nisi",
+              "noun": "prase",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        },
+        {
+          "label": "он",
+          "cells": [
+            {
+              "picture": "pictures/avion.webp",
+              "pron": "on je",
+              "noun": "brz",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/puž.webp",
+              "pron": "on nije",
+              "noun": "brz",
+              "end": 0,
+              "nounEnd": 0,
+              "note": "",
+              "add": "ni"
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "ne jede — отдельно, nije — слитно."
+      ]
+    },
+    {
       "id": "k14e01",
       "type": "choice",
       "label": "Новая форма",
