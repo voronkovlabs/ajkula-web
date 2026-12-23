@@ -3,6 +3,138 @@
   "title": "Dva piva i tri praseta. Наш, ваш, их",
   "exercises": [
     {
+      "id": "k11a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "on",
+        "ona",
+        "ono"
+      ],
+      "rows": [
+        {
+          "label": "мой",
+          "cells": [
+            {
+              "picture": "pictures/brat.webp",
+              "pron": "moj",
+              "noun": "brat",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/sestra.webp",
+              "pron": "moja",
+              "noun": "sestra",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/prase.webp",
+              "pron": "moje",
+              "noun": "prase",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "наш",
+          "cells": [
+            {
+              "picture": "pictures/sin.webp",
+              "pron": "naš",
+              "noun": "sin",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/kuća.webp",
+              "pron": "naša",
+              "noun": "kuća",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/sunce.webp",
+              "pron": "naše",
+              "noun": "sunce",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "ваш",
+          "cells": [
+            {
+              "picture": "pictures/pas.webp",
+              "pron": "vaš",
+              "noun": "pas",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/ćerka.webp",
+              "pron": "vaša",
+              "noun": "ćerka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/pivo.webp",
+              "pron": "vaše",
+              "noun": "pivo",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "их",
+          "cells": [
+            {
+              "picture": "pictures/otac.webp",
+              "pron": "njihov",
+              "noun": "otac",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/mačka.webp",
+              "pron": "njihova",
+              "noun": "mačka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "pictures/drvo.webp",
+              "pron": "njihovo",
+              "noun": "drvo",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "moje, naše, vaše — на -e, но njihovo — на -o."
+      ]
+    },
+    {
       "id": "k11e01",
       "type": "choice",
       "label": "Новое слово",
