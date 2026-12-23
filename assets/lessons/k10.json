@@ -3,6 +3,102 @@
   "title": "Три черепахи едят одну котлету",
   "exercises": [
     {
+      "id": "k10a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "on",
+        "ona"
+      ],
+      "rows": [
+        {
+          "label": "один",
+          "cells": [
+            {
+              "picture": "articles/k10/brat1.webp",
+              "pron": "jedan",
+              "noun": "brat",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "articles/k10/ajkula1.webp",
+              "pron": "jedna",
+              "noun": "ajkula",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "два",
+          "cells": [
+            {
+              "picture": "articles/k10/brat2.webp",
+              "pron": "dva",
+              "noun": "brata",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k10/ajkula2.webp",
+              "pron": "dvije",
+              "noun": "ajkule",
+              "end": 3,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "три",
+          "cells": [
+            {
+              "picture": "articles/k10/brat3.webp",
+              "pron": "tri",
+              "noun": "brata",
+              "end": 0,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k10/ajkula3.webp",
+              "pron": "tri",
+              "noun": "ajkule",
+              "end": 0,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "четыре",
+          "cells": [
+            {
+              "picture": "articles/k10/brat4.webp",
+              "pron": "četiri",
+              "noun": "brata",
+              "end": 0,
+              "nounEnd": 1,
+              "note": ""
+            },
+            {
+              "picture": "articles/k10/ajkula4.webp",
+              "pron": "četiri",
+              "noun": "ajkule",
+              "end": 0,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "k10e01",
       "type": "choice",
       "label": "Новая форма",
