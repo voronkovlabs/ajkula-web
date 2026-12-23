@@ -3,6 +3,105 @@
   "title": "Мой сын плохо спит. Dobar dan!",
   "exercises": [
     {
+      "id": "k09a01",
+      "type": "article",
+      "title": "",
+      "lead": "",
+      "columns": [
+        "on",
+        "ona"
+      ],
+      "rows": [
+        {
+          "label": "мой",
+          "cells": [
+            {
+              "picture": "pictures/brat.webp",
+              "pron": "moj",
+              "noun": "brat",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/sestra.webp",
+              "pron": "moja",
+              "noun": "sestra",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "твой",
+          "cells": [
+            {
+              "picture": "pictures/sin.webp",
+              "pron": "tvoj",
+              "noun": "sin",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/ćerka.webp",
+              "pron": "tvoja",
+              "noun": "ćerka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "его",
+          "cells": [
+            {
+              "picture": "pictures/otac.webp",
+              "pron": "njegov",
+              "noun": "otac",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/majka.webp",
+              "pron": "njegova",
+              "noun": "majka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        },
+        {
+          "label": "её",
+          "cells": [
+            {
+              "picture": "pictures/pas.webp",
+              "pron": "njen",
+              "noun": "pas",
+              "end": 0,
+              "nounEnd": 0,
+              "note": ""
+            },
+            {
+              "picture": "pictures/mačka.webp",
+              "pron": "njena",
+              "noun": "mačka",
+              "end": 1,
+              "nounEnd": 1,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "footnotes": [
+        "Хвост — по слову, а не по хозяину: njegova majka — его мама."
+      ]
+    },
+    {
       "id": "k09e01",
       "type": "choice",
       "label": "Новое слово",
