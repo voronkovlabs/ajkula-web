@@ -21,13 +21,12 @@
   main { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px }
   h1 { font-size: 24px; margin: 0 0 12px }
   #step { color: #f0b040; font-size: 14px; min-height: 20px }
-  #big { font-size: 34px; font-weight: 600; line-height: 1.2; margin: 20px 0 6px; min-height: 42px }
-  .row { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #141d30 }
-  .row b { display: block; font-size: 13px; font-weight: 500; color: #a9b6ca }
-  .row p { margin: 2px 0 0; font-size: 20px; min-height: 30px }
-  .row span { font-size: 14px; color: #a9b6ca; display: block; min-height: 20px }
-  #sub { color: #a9b6ca; min-height: 26px }
-  .yes { color: #5fd38a } .no { color: #ff8a7a }
+  .card { background: #141d30; border-radius: 16px; padding: 16px 18px 18px; margin-top: 14px }
+  .card h2 { font-size: 14px; font-weight: 500; color: #a9b6ca; margin: 0 0 6px }
+  .phrase { font-size: 28px; font-weight: 600; line-height: 1.25; margin: 0 }
+  .phrase .on { color: #5EC496 }
+  .state { color: #a9b6ca; font-size: 15px; min-height: 23px; margin: 6px 0 0 }
+  .card button { margin-top: 10px }
   #bar { height: 8px; border-radius: 4px; background: #1c2740; overflow: hidden; margin: 14px 0 }
   #bar i { display: block; height: 100%; width: 0; background: #f0b040 }
   button { width: 100%; padding: 16px; border: 0; border-radius: 14px; background: #f0b040; color: #14100a; font: 600 18px system-ui; margin-top: 16px }
@@ -39,33 +38,24 @@
 </style>
 </head>
 <body><main>
-  <h1>Распознавание в браузере</h1>
+  <h1>Прочитай вслух</h1>
   <div id="intro">
-    <p>Речь разбирается прямо на этом устройстве. Кнопка «Говорить» твой голос никуда не отправляет.</p>
-    <p>Для сравнения есть вторая кнопка, с обычным распознаванием <span class="rival">Google</span>, как сейчас в уроках. Она голос отправляет.</p>
-    <p>При первом запуске скачается модель, около 145 МБ, поэтому лучше по Wi-Fi. Потом она берётся из памяти браузера.</p>
+    <p>Прочитай одну и ту же фразу два раза: сначала для нашего распознавания, потом для <span class="rival">Google</span>. Узнанные слова станут зелёными, как в уроках.</p>
+    <p class="small">Наше работает прямо на устройстве и голос никуда не отправляет. При первом запуске скачается около 145 МБ, лучше по Wi-Fi.</p>
   </div>
   <div id="step"></div>
   <div id="bar" hidden><i></i></div>
-  <div id="big"></div>
-  <div id="rows" hidden>
-    <div class="row"><b>В браузере, по услышанному тексту</b><p id="heard"></p><span id="time"></span></div>
-    <div class="row" id="krow"><b>В браузере, сравнение звука с фразой</b><p id="known"></p><span id="ktime"></span></div>
-    <div class="row" id="rrow"><b class="rival">Google</b><p id="rheard"></p><span id="rtime"></span></div>
-  </div>
   <div id="sub"></div>
-  <button id="go">Скачать и начать</button>
-  <button id="google" class="second" hidden>Сказать то же для <span class="rival">Google</span></button>
-  <button id="wrong" class="second" hidden>Сказать с ошибкой</button>
-  <button id="next" class="second" hidden>Другая фраза</button>
-  <button id="free" class="second" hidden>Сказать что угодно</button>
+  <button id="start">Скачать и начать</button>
+  <div id="cards" hidden>
+    <div class="card"><h2>Наше распознавание</h2><p class="phrase" id="ours"></p><p class="state" id="ostate"></p><button id="go">Говорить</button></div>
+    <div class="card" id="gcard"><h2 class="rival">Google</h2><p class="phrase" id="theirs"></p><p class="state" id="gstate"></p><button id="google">Говорить</button></div>
+    <button id="next" class="second">Следующая фраза</button>
+  </div>
   <div id="send" hidden>
-    <h2 style="font-size:19px;margin:32px 0 0">Отчёт</h2>
-    <p class="small">В нём время, версия браузера и распознанный текст, без голоса. Уходит только по кнопке:</p>
-    <pre id="report"></pre>
-    <input id="model" placeholder="Модель и версия iOS, например iPad 5, iOS 16.6" autocomplete="off" maxlength="120">
     <button id="post" class="second">Отправить отчёт</button>
-    <p id="sent"></p>
+    <p id="sent" class="small"></p>
+    <details class="small"><summary>Что в отчёте</summary><p>Услышанные слова, время и версия браузера, без голоса.</p><pre id="report"></pre></details>
   </div>
   <p class="small">Модель: <a href="https://huggingface.co/nvidia/stt_hr_fastconformer_hybrid_large_pc">NVIDIA FastConformer, хорватская</a>, лицензия CC BY 4.0, в <a href="https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconformer_hybrid_large_pc_onnx">сборке OpenVoiceOS</a>.</p>
 </main>
@@ -77,10 +67,7 @@ const ORT_SRI = 'sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqP
 const MODEL = 'https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconformer_hybrid_large_pc_onnx/resolve/9f65d0e57edb24dba08d02635aa04ea091c345d9/'
 const MODEL_BYTES = 131255950, CACHE = 'ajkula-govor-1', RATE = 16000
 const PHRASES = ['Dobar dan', 'Kako se zoveš?', 'Hvala lijepo', 'Gdje je plaža?', 'Koliko košta?', 'Dvije kafe, molim', 'Ne razumijem',
-  'Govorim malo crnogorski', 'Imate li slobodnu sobu?', 'Danas je lijepo vrijeme', 'Hoću da kupim hljeb i mlijeko', 'Žena', 'Kuća', 'Doviđenja']
-// The same with a learner's mistake, to see what each check lets through.
-const WRONG = ['Dobra dan', 'Kako se zove?', 'Hvala lijepa', 'Gdje je plažu?', 'Koliko koštam?', 'Dvije kafu, molim', 'Ne razumije',
-  'Govori malo crnogorski', 'Imate li slobodna soba?', 'Danas je lijepa vrijeme', 'Hoću da kupiti hljeb i mlijeko', 'Ženu', 'Kuću', 'Doviđenje']
+  'Govorim malo crnogorski', 'Imate li slobodnu sobu?', 'Danas je lijepo vrijeme', 'Hoću da kupim hljeb i mlijeko', 'Ja sam na moru', 'Juče sam spavala', 'Doviđenja']
 
 const log = [], lines = [], born = performance.now()
 const secs = (ms) => (ms / 1000).toFixed(1) + ' с'
@@ -184,7 +171,7 @@ async function modelBytes() {
 }
 async function load() {
   $('bar').hidden = false
-  $('step').textContent = 'Скачиваю модель…'
+  $('step').textContent = 'Скачиваю…'
   await script(ORT + 'ort.wasm.min.js', ORT_SRI)
   ort.env.wasm.numThreads = 1
   ort.env.wasm.wasmPaths = ORT
@@ -192,7 +179,7 @@ async function load() {
   if (!v.ok) throw new Error('словарь модели не скачался, ответ ' + v.status)
   vocab = (await v.text()).trimEnd().split('\n').map((l) => l.slice(0, l.lastIndexOf(' ')))
   const bytes = await modelBytes()
-  $('step').textContent = 'Запускаю модель…'; $('sub').textContent = ''
+  $('step').textContent = 'Запускаю…'; $('sub').textContent = ''
   const t = performance.now()
   session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] })
   note('модель запущена за ' + secs(performance.now() - t))
@@ -215,47 +202,65 @@ async function recognise(pcm) {
   return { text: s.replace(/▁/g, ' ').replace(/\s+([.,?])/g, '$1').replace(/^[\s.,?]+/, '').trim(), lp, T, V }
 }
 
-/* ---- how well the sound fits the phrase known beforehand ----
+/* ---- which words of the phrase were said ----
    The best path of the phrase's own letters through the model's answer (CTC,
-   any split into its pieces), against the best path of all; per letter.
-   README "Recognition inside the browser": SOFT lets through as many near
-   wrong phrases as today's check, STRICT a tenth of them. */
-const SOFT = -1.615, STRICT = -0.634
+   any split into its pieces); what it loses to the best path of all, per
+   letter of each word. A word is green from WORD up. README "Recognition
+   inside the browser". */
+const WORD = -2
 const alike = (s) => s.toLowerCase().replace(/ć/g, 'č').replace(/đ/g, 'dž')
 let pieces, marks
-function fit({ lp, T, V }, phrase) {
+function fitWords({ lp, T, V }, phrase) {
   if (!pieces) {
     pieces = vocab.map(alike)
     marks = pieces.map((p, i) => i && i < V - 1 && !/[\p{L}▁]/u.test(p) ? i : 0).filter(Boolean)
   }
-  const s = '▁' + alike(phrase).replace(/[^\p{L} ]/gu, ' ').trim().replace(/\s+/g, '▁'), n = s.length, nodes = []
-  const ends = Array.from({ length: n + 1 }, () => [])
+  const ws = alike(phrase).replace(/[^\p{L} ]/gu, ' ').trim().split(/\s+/), s = '▁' + ws.join('▁'), n = s.length
+  const word = [], nodes = [], ends = Array.from({ length: n + 1 }, () => [])
+  let w = -1
+  for (const c of s) { if (c === '▁') w++; word.push(w) }
   for (let p = 0; p < n; p++) for (let k = 1; k < V - 1; k++) {
     if (pieces[k] && !marks.includes(k) && s.startsWith(pieces[k], p)) { ends[p + pieces[k].length].push(nodes.length); nodes.push([p, k]) }
   }
-  let blank = new Float64Array(n + 1).fill(-Infinity), on = new Float64Array(nodes.length).fill(-Infinity), best = 0
-  blank[0] = 0
+  // States 0..n wait after that many letters, the rest are pieces being said.
+  const size = n + 1 + nodes.length, steps = []
+  let cur = new Float64Array(size).fill(-Infinity)
+  cur[0] = 0
   for (let t = 0; t < T; t++) {
-    const o = t * V
+    const o = t * V, nx = new Float64Array(size), from = new Int32Array(size)
     let top = -Infinity, quiet = Math.exp(lp[o + V - 1])
     for (let v = 0; v < V; v++) if (lp[o + v] > top) top = lp[o + v]
     for (const k of marks) quiet += Math.exp(lp[o + k])
-    best += top
-    const nb = new Float64Array(n + 1), no = new Float64Array(nodes.length)
-    for (let p = 0; p <= n; p++) { let e = blank[p]; for (const i of ends[p]) if (on[i] > e) e = on[i]; nb[p] = Math.log(quiet) + e }
+    quiet = Math.log(quiet)
+    for (let p = 0; p <= n; p++) {
+      let f = p
+      for (const i of ends[p]) if (cur[n + 1 + i] > cur[f]) f = n + 1 + i
+      nx[p] = cur[f] + quiet - top; from[p] = f
+    }
     nodes.forEach(([p, k], i) => {
-      let e = Math.max(on[i], blank[p])
-      for (const j of ends[p]) if (nodes[j][1] !== k && on[j] > e) e = on[j]
-      no[i] = lp[o + k] + e
+      let f = n + 1 + i
+      if (cur[p] > cur[f]) f = p
+      for (const j of ends[p]) if (nodes[j][1] !== k && cur[n + 1 + j] > cur[f]) f = n + 1 + j
+      nx[n + 1 + i] = cur[f] + lp[o + k] - top; from[n + 1 + i] = f
     })
-    blank = nb; on = no
+    steps.push([cur, nx, from]); cur = nx
   }
-  let e = blank[n]
-  for (const i of ends[n]) if (on[i] > e) e = on[i]
-  return Math.max(-400, e - best) / (n - 1)
+  let st = n
+  for (const i of ends[n]) if (cur[n + 1 + i] > cur[st]) st = n + 1 + i
+  if (cur[st] === -Infinity) return ws.map(() => -99)   // too short for the phrase
+  const loss = ws.map(() => 0)
+  for (let t = T - 1; t >= 0; t--) {
+    const [a, b, from] = steps[t], prev = from[st], d = b[st] - a[prev]
+    const at = word[Math.max(0, st <= n ? st - 1 : nodes[st - n - 1][0])]
+    loss[at] += d
+    // Something else said between two words counts against both.
+    if (st > 0 && st < n && s[st] === '▁' && at + 1 < ws.length) loss[at + 1] += d
+    st = prev
+  }
+  return loss.map((l, i) => l / ws[i].length)
 }
 
-/* ---- the comparison: the idea of LocalCheck, without numbers and units ---- */
+/* ---- the words of a heard text, as LocalCheck.matchedWords, without numbers and units ---- */
 const words = (s) => s.toLowerCase().replace(/[^\p{L} ]/gu, ' ').replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'dj')
   .replace(/ije|je/g, 'e').split(/\s+/).filter(Boolean)
 function distance(a, b) {
@@ -268,12 +273,15 @@ function distance(a, b) {
   return p[b.length]
 }
 const close = (a, b) => { const n = Math.max(a.length, b.length); return distance(a, b) <= (n < 4 ? 0 : n < 7 ? 1 : 2) }
-function score(heard, expected) {
-  const w = words(expected), g = words(heard)
-  if (w.join('') === g.join('')) return [w.length, w.length]
-  const dp = Array.from({ length: w.length + 1 }, () => new Array(g.length + 1).fill(0))
+function heardWords(heard, phrase) {
+  const w = words(phrase), g = words(heard), dp = Array.from({ length: w.length + 1 }, () => new Array(g.length + 1).fill(0))
   w.forEach((a, i) => g.forEach((b, j) => { dp[i + 1][j + 1] = close(a, b) ? dp[i][j] + 1 : Math.max(dp[i][j + 1], dp[i + 1][j]) }))
-  return [dp[w.length][g.length], w.length]
+  const on = w.map(() => false)
+  let i = w.length, j = g.length
+  while (i && j) {
+    if (close(w[i - 1], g[j - 1]) && dp[i][j] === dp[i - 1][j - 1] + 1) { on[--i] = true; j-- } else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--
+  }
+  return on
 }
 
 /* ---- the microphone: open between phrases, so no first word is lost ---- */
@@ -370,108 +378,92 @@ function rival(onOpen, onText) {
   })
 }
 
-/* ---- the screen ---- */
-let at = 0, free = false, wrong = false
-const BUTTONS = ['go', 'google', 'wrong', 'next', 'free']
-const lock = (on) => BUTTONS.forEach((b) => { $(b).disabled = on })
-function clear(row) { $(row).textContent = ''; $(row).className = ''; $({ heard: 'time', known: 'ktime', rheard: 'rtime' }[row]).textContent = '' }
-function ask() {
-  $('step').textContent = free ? 'Любая фраза по-черногорски' : wrong ? 'Нарочно с ошибкой: читай как написано. Проверяем на «' + PHRASES[at] + '»' : 'Прочитай вслух'
-  $('big').textContent = free ? '…' : (wrong ? WRONG : PHRASES)[at]
-  $('wrong').textContent = wrong ? 'Сказать правильно' : 'Сказать с ошибкой'
-  $('krow').hidden = $('wrong').hidden = free
-  clear('heard'); clear('known'); clear('rheard'); $('sub').textContent = ''
-}
-/** What was asked for, in the report. */
-const asked = () => free ? 'свободно' : wrong ? WRONG[at] + ' [ошибка вместо ' + PHRASES[at] + ']' : PHRASES[at]
-/** Green when the check was right: it passed a right phrase or stopped a wrong one. */
-const colour = (row, passed) => { $(row).className = passed !== wrong ? 'yes' : 'no' }
-/** The phrase against the sound itself. */
-function showFit(got) {
-  if (free) return ''
-  const v = fit(got, PHRASES[at]), soft = v >= SOFT, strict = v >= STRICT, share = Math.round(100 * Math.exp(v)) + '%'
-  colour('known', soft)
-  $('known').textContent = (soft ? 'засчитано' : 'не засчитано') + ', сходство ' + share
-  $('ktime').textContent = 'проходит от ' + Math.round(100 * Math.exp(SOFT)) + '%, при строгой проверке от ' + Math.round(100 * Math.exp(STRICT)) + '%'
-  return ' | сходство ' + share + ' (' + v.toFixed(2) + '), ' + (strict ? 'строго да' : soft ? 'мягко да' : 'нет')
-}
-/** Writes one answer into its row; gives back the verdict for the report. */
-function show(row, texts, took) {
-  let text = texts[0] || '', verdict = ''
-  if (!free) {
-    let best = [-1, 1]
-    for (const t of texts.length ? texts : ['']) { const s = score(latin(t), PHRASES[at]); if (s[0] > best[0]) { best = s; text = t } }
-    const passed = best[0] === best[1]
-    verdict = passed ? 'засчитано' : 'не засчитано, ' + best[0] + ' из ' + best[1] + ' слов'
-    colour(row, passed)
+/* ---- the screen: one phrase, twice, its recognised words green ---- */
+let at = 0
+const lock = (on) => ['go', 'google', 'next'].forEach((b) => { $(b).disabled = on })
+function paint(id, on) {
+  const box = $(id)
+  box.textContent = ''
+  let i = 0
+  for (const part of PHRASES[at].split(/([\p{L}]+)/u)) {
+    const e = document.createElement('span')
+    e.textContent = part
+    if (/\p{L}/u.test(part) && on[i++]) e.className = 'on'
+    box.appendChild(e)
   }
-  $(row).textContent = latin(text) || '(пусто)'
-  $(row === 'heard' ? 'time' : 'rtime').textContent = (verdict ? verdict + ' · ' : '') + 'от нажатия до ответа ' + secs(took)
-  return asked() + ' → ' + (latin(text) || '(пусто)') + ' | ' + (verdict || '-') + ' | от нажатия ' + secs(took)
 }
-function failed(e) {
+function ask() {
+  $('step').textContent = (at + 1) + ' из ' + PHRASES.length
+  paint('ours', []); paint('theirs', [])
+  $('ostate').textContent = $('gstate').textContent = ''
+}
+/** The colours, a line under them only when no word was recognised, and a line of the report. */
+function answer(id, state, on, who, details) {
+  paint(id, on)
+  $(state).textContent = on.some(Boolean) ? '' : 'Ни одного слова не узнано'
+  const parts = PHRASES[at].match(/\p{L}+/gu)
+  lines.push(who + ': ' + parts.map((w, i) => on[i] ? w : '[' + w + ']').join(' ') + ' | ' + details)
+}
+function failed(state, e) {
   note('СБОЙ ' + e.name + ': ' + e.message)
-  $('sub').textContent = e.name === 'NotAllowedError' || /not-allowed/.test(e.message) ? 'Нет доступа к микрофону: разреши его для ajkula.me и нажми ещё раз.' : 'Не вышло: ' + e.message
+  $(state).textContent = e.name === 'NotAllowedError' || /not-allowed/.test(e.message) ? 'Нет доступа к микрофону: разреши его для ajkula.me и нажми ещё раз.' : 'Не вышло: ' + e.message
 }
 async function speak() {
   if (finish) { finish(); return }
   const go = $('go'), pressed = performance.now()
-  lock(true); clear('heard'); clear('known'); $('sub').textContent = ''
+  lock(true); paint('ours', []); $('ostate').textContent = ''; go.textContent = 'Подожди…'
   try {
     await openMic()
     const taking = record()
-    go.textContent = 'Говори… (нажми, когда закончишь)'; go.disabled = false
+    go.textContent = 'Говори…'; go.disabled = false
     const got = await taking
-    go.disabled = true; go.textContent = 'Разбираю…'
-    if (!got.spoke) { $('sub').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note('тишина'); return }
+    go.disabled = true; go.textContent = 'Проверяю…'
+    if (!got.spoke) { $('ostate').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note('тишина'); return }
     await new Promise((r) => setTimeout(r, 30))
-    const pcm = await prepare(got), t = performance.now(), result = await recognise(pcm), now = performance.now(), heard = result.text
-    lines.push('В браузере: ' + show('heard', [heard], now - pressed) + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(now - t) + ', от последнего слова ' + secs(now - got.end) + showFit(result))
-  } catch (e) { closeMic(); failed(e) } finally { go.textContent = 'Говорить'; lock(false); showReport() }
+    const pcm = await prepare(got), t = performance.now(), heard = await recognise(pcm), fit = fitWords(heard, PHRASES[at]), now = performance.now()
+    answer('ours', 'ostate', fit.map((v) => v >= WORD), 'Наше', 'услышано «' + heard.text + '», по словам ' + fit.map((v) => v.toFixed(1)).join(' ') +
+      ', разбор ' + secs(now - t) + ', от последнего слова ' + secs(now - got.end) + ', от нажатия ' + secs(now - pressed))
+  } catch (e) { closeMic(); failed('ostate', e) } finally { go.textContent = 'Говорить'; lock(false); showReport() }
 }
 async function compare() {
-  const b = $('google'), label = b.innerHTML, pressed = performance.now()
-  lock(true); clear('rheard'); $('sub').textContent = ''
-  b.textContent = 'Подожди…'
+  const b = $('google'), pressed = performance.now()
+  lock(true); paint('theirs', []); $('gstate').textContent = ''; b.textContent = 'Подожди…'
   closeMic()   // two listeners at once: Android gives the sound to one of them
   try {
-    let changed = 0
-    const texts = await rival(() => { b.textContent = RIVAL + ' слушает, говори…' }, (t) => { changed = performance.now(); $('rheard').textContent = latin(t) })
-    const now = performance.now()
-    if (!texts.length) { $('sub').textContent = RIVAL + ' ничего не услышал. Попробуй ещё раз.'; lines.push(RIVAL + ': ' + asked() + ' → тишина'); return }
-    lines.push(RIVAL + ': ' + show('rheard', texts, now - pressed) + ' | после последней перемены текста ' + secs(now - changed))
-  } catch (e) { clear('rheard'); failed(e) } finally { b.innerHTML = label; lock(false); showReport() }
+    const texts = await rival(() => { b.textContent = 'Говори…' }, (t) => paint('theirs', heardWords(latin(t), PHRASES[at])))
+    if (!texts.length) { $('gstate').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note(RIVAL + ': тишина'); return }
+    const all = texts.map((t) => heardWords(latin(t), PHRASES[at])), count = (a) => a.filter(Boolean).length
+    answer('theirs', 'gstate', all.reduce((a, c) => count(c) > count(a) ? c : a), RIVAL, 'услышано «' + texts.map(latin).join('» / «') + '», от нажатия ' + secs(performance.now() - pressed))
+  } catch (e) { paint('theirs', []); failed('gstate', e) } finally { b.textContent = 'Говорить'; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 3', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+const report = () => ['Распознавание в браузере, страница 4', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
-$('go').onclick = async () => {
-  $('go').disabled = true
+$('start').onclick = async () => {
+  $('start').disabled = true
   try {
     await load()
-    $('intro').hidden = true; $('next').hidden = $('wrong').hidden = $('free').hidden = $('rows').hidden = false
-    $('google').hidden = $('rrow').hidden = !Rec
-    $('go').textContent = 'Говорить'; $('go').onclick = speak
+    $('intro').hidden = $('start').hidden = true
+    $('cards').hidden = false; $('gcard').hidden = !Rec
     ask()
   } catch (e) {
     note('СБОЙ ' + e.name + ': ' + e.message)
-    $('bar').hidden = true; $('step').textContent = 'Модель не запустилась'
+    $('bar').hidden = true; $('step').textContent = 'Распознавание не запустилось'
     $('sub').textContent = e.message + '. Нажми ещё раз или отправь отчёт.'
     showReport()
   }
-  $('go').disabled = false
+  $('start').disabled = false
 }
+$('go').onclick = speak
 $('google').onclick = compare
-$('next').onclick = () => { if (!free) at = (at + 1) % PHRASES.length; free = wrong = false; ask() }
-$('wrong').onclick = () => { wrong = !wrong; ask() }
-$('free').onclick = () => { free = true; wrong = false; ask() }
+$('next').onclick = () => { at = (at + 1) % PHRASES.length; ask() }
 $('post').onclick = async () => {
-  const b = $('post'), model = $('model').value.trim()
+  const b = $('post')
   b.disabled = true; $('sent').textContent = 'Отправляю…'
   try {
     const r = await fetch('https://ajkula-feedback.svoronkov.workers.dev/issue', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: '[распознавание] ' + (model || 'модель не указана'), body: '```\n' + (model + '\n' + report()).replace(/```/g, '') + '\n```', labels: ['заметка', 'сайт'] }),
+      body: JSON.stringify({ title: '[распознавание] ' + lines.length + ' проб', body: '```\n' + report().replace(/```/g, '') + '\n```', labels: ['заметка', 'сайт'] }),
     })
     const d = await r.json().catch(() => ({}))
     if (!r.ok) throw new Error(d.error || 'ответ ' + r.status)
