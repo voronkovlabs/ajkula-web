@@ -49,12 +49,14 @@
   <div id="bar" hidden><i></i></div>
   <div id="big"></div>
   <div id="rows" hidden>
-    <div class="row"><b>В браузере</b><p id="heard"></p><span id="time"></span></div>
+    <div class="row"><b>В браузере, по услышанному тексту</b><p id="heard"></p><span id="time"></span></div>
+    <div class="row" id="krow"><b>В браузере, сравнение звука с фразой</b><p id="known"></p><span id="ktime"></span></div>
     <div class="row" id="rrow"><b class="rival">Google</b><p id="rheard"></p><span id="rtime"></span></div>
   </div>
   <div id="sub"></div>
   <button id="go">Скачать и начать</button>
   <button id="google" class="second" hidden>Сказать то же для <span class="rival">Google</span></button>
+  <button id="wrong" class="second" hidden>Сказать с ошибкой</button>
   <button id="next" class="second" hidden>Другая фраза</button>
   <button id="free" class="second" hidden>Сказать что угодно</button>
   <div id="send" hidden>
@@ -76,6 +78,9 @@ const MODEL = 'https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconfo
 const MODEL_BYTES = 131255950, CACHE = 'ajkula-govor-1', RATE = 16000
 const PHRASES = ['Dobar dan', 'Kako se zoveš?', 'Hvala lijepo', 'Gdje je plaža?', 'Koliko košta?', 'Dvije kafe, molim', 'Ne razumijem',
   'Govorim malo crnogorski', 'Imate li slobodnu sobu?', 'Danas je lijepo vrijeme', 'Hoću da kupim hljeb i mlijeko', 'Žena', 'Kuća', 'Doviđenja']
+// The same with a learner's mistake, to see what each check lets through.
+const WRONG = ['Dobra dan', 'Kako se zove?', 'Hvala lijepa', 'Gdje je plažu?', 'Koliko koštam?', 'Dvije kafu, molim', 'Ne razumije',
+  'Govori malo crnogorski', 'Imate li slobodna soba?', 'Danas je lijepa vrijeme', 'Hoću da kupiti hljeb i mlijeko', 'Ženu', 'Kuću', 'Doviđenje']
 
 const log = [], lines = [], born = performance.now()
 const secs = (ms) => (ms / 1000).toFixed(1) + ' с'
@@ -207,7 +212,47 @@ async function recognise(pcm) {
     if (b !== last && b !== V - 1 && b !== 0) s += vocab[b]
     last = b
   }
-  return s.replace(/▁/g, ' ').replace(/\s+([.,?])/g, '$1').replace(/^[\s.,?]+/, '').trim()
+  return { text: s.replace(/▁/g, ' ').replace(/\s+([.,?])/g, '$1').replace(/^[\s.,?]+/, '').trim(), lp, T, V }
+}
+
+/* ---- how well the sound fits the phrase known beforehand ----
+   The best path of the phrase's own letters through the model's answer (CTC,
+   any split into its pieces), against the best path of all; per letter.
+   README "Recognition inside the browser": SOFT lets through as many near
+   wrong phrases as today's check, STRICT a tenth of them. */
+const SOFT = -1.615, STRICT = -0.634
+const alike = (s) => s.toLowerCase().replace(/ć/g, 'č').replace(/đ/g, 'dž')
+let pieces, marks
+function fit({ lp, T, V }, phrase) {
+  if (!pieces) {
+    pieces = vocab.map(alike)
+    marks = pieces.map((p, i) => i && i < V - 1 && !/[\p{L}▁]/u.test(p) ? i : 0).filter(Boolean)
+  }
+  const s = '▁' + alike(phrase).replace(/[^\p{L} ]/gu, ' ').trim().replace(/\s+/g, '▁'), n = s.length, nodes = []
+  const ends = Array.from({ length: n + 1 }, () => [])
+  for (let p = 0; p < n; p++) for (let k = 1; k < V - 1; k++) {
+    if (pieces[k] && !marks.includes(k) && s.startsWith(pieces[k], p)) { ends[p + pieces[k].length].push(nodes.length); nodes.push([p, k]) }
+  }
+  let blank = new Float64Array(n + 1).fill(-Infinity), on = new Float64Array(nodes.length).fill(-Infinity), best = 0
+  blank[0] = 0
+  for (let t = 0; t < T; t++) {
+    const o = t * V
+    let top = -Infinity, quiet = Math.exp(lp[o + V - 1])
+    for (let v = 0; v < V; v++) if (lp[o + v] > top) top = lp[o + v]
+    for (const k of marks) quiet += Math.exp(lp[o + k])
+    best += top
+    const nb = new Float64Array(n + 1), no = new Float64Array(nodes.length)
+    for (let p = 0; p <= n; p++) { let e = blank[p]; for (const i of ends[p]) if (on[i] > e) e = on[i]; nb[p] = Math.log(quiet) + e }
+    nodes.forEach(([p, k], i) => {
+      let e = Math.max(on[i], blank[p])
+      for (const j of ends[p]) if (nodes[j][1] !== k && on[j] > e) e = on[j]
+      no[i] = lp[o + k] + e
+    })
+    blank = nb; on = no
+  }
+  let e = blank[n]
+  for (const i of ends[n]) if (on[i] > e) e = on[i]
+  return Math.max(-400, e - best) / (n - 1)
 }
 
 /* ---- the comparison: the idea of LocalCheck, without numbers and units ---- */
@@ -326,14 +371,29 @@ function rival(onOpen, onText) {
 }
 
 /* ---- the screen ---- */
-let at = 0, free = false
-const BUTTONS = ['go', 'google', 'next', 'free']
+let at = 0, free = false, wrong = false
+const BUTTONS = ['go', 'google', 'wrong', 'next', 'free']
 const lock = (on) => BUTTONS.forEach((b) => { $(b).disabled = on })
-function clear(row) { $(row).textContent = ''; $(row).className = ''; $(row === 'heard' ? 'time' : 'rtime').textContent = '' }
+function clear(row) { $(row).textContent = ''; $(row).className = ''; $({ heard: 'time', known: 'ktime', rheard: 'rtime' }[row]).textContent = '' }
 function ask() {
-  $('step').textContent = free ? 'Любая фраза по-черногорски' : 'Прочитай вслух'
-  $('big').textContent = free ? '…' : PHRASES[at]
-  clear('heard'); clear('rheard'); $('sub').textContent = ''
+  $('step').textContent = free ? 'Любая фраза по-черногорски' : wrong ? 'Нарочно с ошибкой: читай как написано. Проверяем на «' + PHRASES[at] + '»' : 'Прочитай вслух'
+  $('big').textContent = free ? '…' : (wrong ? WRONG : PHRASES)[at]
+  $('wrong').textContent = wrong ? 'Сказать правильно' : 'Сказать с ошибкой'
+  $('krow').hidden = $('wrong').hidden = free
+  clear('heard'); clear('known'); clear('rheard'); $('sub').textContent = ''
+}
+/** What was asked for, in the report. */
+const asked = () => free ? 'свободно' : wrong ? WRONG[at] + ' [ошибка вместо ' + PHRASES[at] + ']' : PHRASES[at]
+/** Green when the check was right: it passed a right phrase or stopped a wrong one. */
+const colour = (row, passed) => { $(row).className = passed !== wrong ? 'yes' : 'no' }
+/** The phrase against the sound itself. */
+function showFit(got) {
+  if (free) return ''
+  const v = fit(got, PHRASES[at]), soft = v >= SOFT, strict = v >= STRICT, share = Math.round(100 * Math.exp(v)) + '%'
+  colour('known', soft)
+  $('known').textContent = (soft ? 'засчитано' : 'не засчитано') + ', сходство ' + share
+  $('ktime').textContent = 'проходит от ' + Math.round(100 * Math.exp(SOFT)) + '%, при строгой проверке от ' + Math.round(100 * Math.exp(STRICT)) + '%'
+  return ' | сходство ' + share + ' (' + v.toFixed(2) + '), ' + (strict ? 'строго да' : soft ? 'мягко да' : 'нет')
 }
 /** Writes one answer into its row; gives back the verdict for the report. */
 function show(row, texts, took) {
@@ -341,12 +401,13 @@ function show(row, texts, took) {
   if (!free) {
     let best = [-1, 1]
     for (const t of texts.length ? texts : ['']) { const s = score(latin(t), PHRASES[at]); if (s[0] > best[0]) { best = s; text = t } }
-    verdict = best[0] === best[1] ? 'верно' : best[0] + ' из ' + best[1] + ' слов'
-    $(row).className = best[0] === best[1] ? 'yes' : 'no'
+    const passed = best[0] === best[1]
+    verdict = passed ? 'засчитано' : 'не засчитано, ' + best[0] + ' из ' + best[1] + ' слов'
+    colour(row, passed)
   }
   $(row).textContent = latin(text) || '(пусто)'
   $(row === 'heard' ? 'time' : 'rtime').textContent = (verdict ? verdict + ' · ' : '') + 'от нажатия до ответа ' + secs(took)
-  return (free ? 'свободно' : PHRASES[at]) + ' → ' + (latin(text) || '(пусто)') + ' | ' + (verdict || '-') + ' | от нажатия ' + secs(took)
+  return asked() + ' → ' + (latin(text) || '(пусто)') + ' | ' + (verdict || '-') + ' | от нажатия ' + secs(took)
 }
 function failed(e) {
   note('СБОЙ ' + e.name + ': ' + e.message)
@@ -355,7 +416,7 @@ function failed(e) {
 async function speak() {
   if (finish) { finish(); return }
   const go = $('go'), pressed = performance.now()
-  lock(true); clear('heard'); $('sub').textContent = ''
+  lock(true); clear('heard'); clear('known'); $('sub').textContent = ''
   try {
     await openMic()
     const taking = record()
@@ -364,8 +425,8 @@ async function speak() {
     go.disabled = true; go.textContent = 'Разбираю…'
     if (!got.spoke) { $('sub').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note('тишина'); return }
     await new Promise((r) => setTimeout(r, 30))
-    const pcm = await prepare(got), t = performance.now(), heard = await recognise(pcm), now = performance.now()
-    lines.push('В браузере: ' + show('heard', [heard], now - pressed) + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(now - t) + ', от последнего слова ' + secs(now - got.end))
+    const pcm = await prepare(got), t = performance.now(), result = await recognise(pcm), now = performance.now(), heard = result.text
+    lines.push('В браузере: ' + show('heard', [heard], now - pressed) + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(now - t) + ', от последнего слова ' + secs(now - got.end) + showFit(result))
   } catch (e) { closeMic(); failed(e) } finally { go.textContent = 'Говорить'; lock(false); showReport() }
 }
 async function compare() {
@@ -377,18 +438,18 @@ async function compare() {
     let changed = 0
     const texts = await rival(() => { b.textContent = RIVAL + ' слушает, говори…' }, (t) => { changed = performance.now(); $('rheard').textContent = latin(t) })
     const now = performance.now()
-    if (!texts.length) { $('sub').textContent = RIVAL + ' ничего не услышал. Попробуй ещё раз.'; lines.push(RIVAL + ': ' + (free ? 'свободно' : PHRASES[at]) + ' → тишина'); return }
+    if (!texts.length) { $('sub').textContent = RIVAL + ' ничего не услышал. Попробуй ещё раз.'; lines.push(RIVAL + ': ' + asked() + ' → тишина'); return }
     lines.push(RIVAL + ': ' + show('rheard', texts, now - pressed) + ' | после последней перемены текста ' + secs(now - changed))
   } catch (e) { clear('rheard'); failed(e) } finally { b.innerHTML = label; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 2', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+const report = () => ['Распознавание в браузере, страница 3', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
 $('go').onclick = async () => {
   $('go').disabled = true
   try {
     await load()
-    $('intro').hidden = true; $('next').hidden = $('free').hidden = $('rows').hidden = false
+    $('intro').hidden = true; $('next').hidden = $('wrong').hidden = $('free').hidden = $('rows').hidden = false
     $('google').hidden = $('rrow').hidden = !Rec
     $('go').textContent = 'Говорить'; $('go').onclick = speak
     ask()
@@ -401,8 +462,9 @@ $('go').onclick = async () => {
   $('go').disabled = false
 }
 $('google').onclick = compare
-$('next').onclick = () => { if (!free) at = (at + 1) % PHRASES.length; free = false; ask() }
-$('free').onclick = () => { free = true; ask() }
+$('next').onclick = () => { if (!free) at = (at + 1) % PHRASES.length; free = wrong = false; ask() }
+$('wrong').onclick = () => { wrong = !wrong; ask() }
+$('free').onclick = () => { free = true; wrong = false; ask() }
 $('post').onclick = async () => {
   const b = $('post'), model = $('model').value.trim()
   b.disabled = true; $('sent').textContent = 'Отправляю…'
