@@ -6,7 +6,7 @@
      below allows no address but the model's, the engine's and, for the report
      sent by its button, the feedback Worker's. The exception is the button of
      the browser's own recognition, there to compare: it sends the voice to
-     Google (Apple in Safari), and says so. -->
+     Google. In Safari there is no such button. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -40,7 +40,8 @@
 <body><main>
   <h1>Прочитай вслух</h1>
   <div id="intro">
-    <p>Прочитай одну и ту же фразу два раза: сначала для нашего распознавания, потом для <span class="rival">Google</span>. Узнанные слова станут зелёными, как в уроках.</p>
+    <p id="twice">Прочитай одну и ту же фразу два раза: сначала для нашего распознавания, потом для Google. Узнанные слова станут зелёными, как в уроках.</p>
+    <p id="once" hidden>Нажми «Говорить» и прочитай фразу. Узнанные слова станут зелёными, как в уроках.</p>
     <p class="small">Наше работает прямо на устройстве и голос никуда не отправляет. При первом запуске скачается около 145 МБ, лучше по Wi-Fi.</p>
   </div>
   <div id="step"></div>
@@ -49,7 +50,7 @@
   <button id="start">Скачать и начать</button>
   <div id="cards" hidden>
     <div class="card"><h2>Наше распознавание</h2><p class="phrase" id="ours"></p><p class="state" id="ostate"></p><button id="go">Говорить</button></div>
-    <div class="card" id="gcard"><h2 class="rival">Google</h2><p class="phrase" id="theirs"></p><p class="state" id="gstate"></p><button id="google">Говорить</button></div>
+    <div class="card" id="gcard"><h2>Google</h2><p class="phrase" id="theirs"></p><p class="state" id="gstate"></p><button id="google">Говорить</button></div>
     <button id="next" class="second">Следующая фраза</button>
   </div>
   <div id="send" hidden>
@@ -355,8 +356,11 @@ async function prepare({ pcm, rate }) {
 /* ---- the browser's own recognition, as the lessons use it (speech.ts) ---- */
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition
 const apple = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent)
-const RIVAL = apple ? 'Safari' : 'Google'
-document.querySelectorAll('.rival').forEach((e) => { e.textContent = RIVAL })
+const RIVAL = 'Google'
+// Safari's own recognition does not work well enough to compare with (owner, 24.12.2026).
+const compares = !!Rec && !apple
+$('twice').hidden = $('gcard').hidden = !compares
+$('once').hidden = compares
 const CYR = Object.fromEntries([...'абвгдђежзијклљмнњопрстћуфхцчџш'].map((c, i) => [c, ['a', 'b', 'v', 'g', 'd', 'đ', 'e', 'ž', 'z', 'i', 'j', 'k', 'l', 'lj', 'm', 'n', 'nj', 'o', 'p', 'r', 's', 't', 'ć', 'u', 'f', 'h', 'c', 'č', 'dž', 'š'][i]]))
 const latin = (s) => s.toLowerCase().replace(/[а-џ]/g, (c) => CYR[c] || c)
 /** Texts heard, the best guess first; it ends by itself, or after 20 s. */
@@ -364,7 +368,7 @@ function rival(onOpen, onText) {
   return new Promise((ok, bad) => {
     const r = new Rec()
     let texts = [], error = null
-    r.lang = apple ? 'hr-HR' : 'sr-RS'; r.maxAlternatives = 3; r.interimResults = true
+    r.lang = 'sr-RS'; r.maxAlternatives = 3; r.interimResults = true
     r.onaudiostart = onOpen
     r.onresult = (e) => {
       const all = [...e.results], last = all[all.length - 1]
@@ -436,7 +440,7 @@ async function compare() {
     answer('theirs', 'gstate', all.reduce((a, c) => count(c) > count(a) ? c : a), RIVAL, 'услышано «' + texts.map(latin).join('» / «') + '», от нажатия ' + secs(performance.now() - pressed))
   } catch (e) { paint('theirs', []); failed('gstate', e) } finally { b.textContent = 'Говорить'; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 4', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+const report = () => ['Распознавание в браузере, страница 5', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
 $('start').onclick = async () => {
@@ -444,7 +448,7 @@ $('start').onclick = async () => {
   try {
     await load()
     $('intro').hidden = $('start').hidden = true
-    $('cards').hidden = false; $('gcard').hidden = !Rec
+    $('cards').hidden = false
     ask()
   } catch (e) {
     note('СБОЙ ' + e.name + ': ' + e.message)
