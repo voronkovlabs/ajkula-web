@@ -4,7 +4,9 @@
      in the APK: tools/site.sh puts it at ajkula.me/govor.html. The voice never
      leaves the page: the model is downloaded and runs here, and connect-src
      below allows no address but the model's, the engine's and, for the report
-     sent by its button, the feedback Worker's. -->
+     sent by its button, the feedback Worker's. The exception is the button of
+     the browser's own recognition, there to compare: it sends the voice to
+     Google (Apple in Safari), and says so. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -20,7 +22,10 @@
   h1 { font-size: 24px; margin: 0 0 12px }
   #step { color: #f0b040; font-size: 14px; min-height: 20px }
   #big { font-size: 34px; font-weight: 600; line-height: 1.2; margin: 20px 0 6px; min-height: 42px }
-  #heard { font-size: 20px; min-height: 30px; margin-top: 12px }
+  .row { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #141d30 }
+  .row b { display: block; font-size: 13px; font-weight: 500; color: #a9b6ca }
+  .row p { margin: 2px 0 0; font-size: 20px; min-height: 30px }
+  .row span { font-size: 14px; color: #a9b6ca; display: block; min-height: 20px }
   #sub { color: #a9b6ca; min-height: 26px }
   .yes { color: #5fd38a } .no { color: #ff8a7a }
   #bar { height: 8px; border-radius: 4px; background: #1c2740; overflow: hidden; margin: 14px 0 }
@@ -36,15 +41,20 @@
 <body><main>
   <h1>Распознавание в браузере</h1>
   <div id="intro">
-    <p>Речь разбирается прямо на этом устройстве. Твой голос никуда не отправляется.</p>
+    <p>Речь разбирается прямо на этом устройстве. Кнопка «Говорить» твой голос никуда не отправляет.</p>
+    <p>Для сравнения есть вторая кнопка, с обычным распознаванием <span class="rival">Google</span>, как сейчас в уроках. Она голос отправляет.</p>
     <p>При первом запуске скачается модель, около 145 МБ, поэтому лучше по Wi-Fi. Потом она берётся из памяти браузера.</p>
   </div>
   <div id="step"></div>
   <div id="bar" hidden><i></i></div>
   <div id="big"></div>
-  <div id="heard"></div>
+  <div id="rows" hidden>
+    <div class="row"><b>В браузере</b><p id="heard"></p><span id="time"></span></div>
+    <div class="row" id="rrow"><b class="rival">Google</b><p id="rheard"></p><span id="rtime"></span></div>
+  </div>
   <div id="sub"></div>
   <button id="go">Скачать и начать</button>
+  <button id="google" class="second" hidden>Сказать то же для <span class="rival">Google</span></button>
   <button id="next" class="second" hidden>Другая фраза</button>
   <button id="free" class="second" hidden>Сказать что угодно</button>
   <div id="send" hidden>
@@ -289,18 +299,63 @@ async function prepare({ pcm, rate }) {
   return (await off.startRendering()).getChannelData(0)
 }
 
+/* ---- the browser's own recognition, as the lessons use it (speech.ts) ---- */
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition
+const apple = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent)
+const RIVAL = apple ? 'Safari' : 'Google'
+document.querySelectorAll('.rival').forEach((e) => { e.textContent = RIVAL })
+const CYR = Object.fromEntries([...'абвгдђежзијклљмнњопрстћуфхцчџш'].map((c, i) => [c, ['a', 'b', 'v', 'g', 'd', 'đ', 'e', 'ž', 'z', 'i', 'j', 'k', 'l', 'lj', 'm', 'n', 'nj', 'o', 'p', 'r', 's', 't', 'ć', 'u', 'f', 'h', 'c', 'č', 'dž', 'š'][i]]))
+const latin = (s) => s.toLowerCase().replace(/[а-џ]/g, (c) => CYR[c] || c)
+/** Texts heard, the best guess first; it ends by itself, or after 20 s. */
+function rival(onOpen, onText) {
+  return new Promise((ok, bad) => {
+    const r = new Rec()
+    let texts = [], error = null
+    r.lang = apple ? 'hr-HR' : 'sr-RS'; r.maxAlternatives = 3; r.interimResults = true
+    r.onaudiostart = onOpen
+    r.onresult = (e) => {
+      const all = [...e.results], last = all[all.length - 1]
+      texts = all.length === 1 ? [...last].map((a) => a.transcript) : [all.map((x) => x[0].transcript).join(' ')]
+      onText(texts[0])
+    }
+    r.onerror = (e) => { error = e.error }
+    const timer = setTimeout(() => { note(RIVAL + ' не закончил сам за 20 с'); r.abort() }, 20000)
+    r.onend = () => { clearTimeout(timer); texts.length || !error || error === 'no-speech' ? ok(texts) : bad(new Error(RIVAL + ': ' + error)) }
+    r.start()
+  })
+}
+
 /* ---- the screen ---- */
 let at = 0, free = false
+const BUTTONS = ['go', 'google', 'next', 'free']
+const lock = (on) => BUTTONS.forEach((b) => { $(b).disabled = on })
+function clear(row) { $(row).textContent = ''; $(row).className = ''; $(row === 'heard' ? 'time' : 'rtime').textContent = '' }
 function ask() {
   $('step').textContent = free ? 'Любая фраза по-черногорски' : 'Прочитай вслух'
   $('big').textContent = free ? '…' : PHRASES[at]
-  $('heard').textContent = ''; $('heard').className = ''; $('sub').textContent = ''
+  clear('heard'); clear('rheard'); $('sub').textContent = ''
+}
+/** Writes one answer into its row; gives back the verdict for the report. */
+function show(row, texts, took) {
+  let text = texts[0] || '', verdict = ''
+  if (!free) {
+    let best = [-1, 1]
+    for (const t of texts.length ? texts : ['']) { const s = score(latin(t), PHRASES[at]); if (s[0] > best[0]) { best = s; text = t } }
+    verdict = best[0] === best[1] ? 'верно' : best[0] + ' из ' + best[1] + ' слов'
+    $(row).className = best[0] === best[1] ? 'yes' : 'no'
+  }
+  $(row).textContent = latin(text) || '(пусто)'
+  $(row === 'heard' ? 'time' : 'rtime').textContent = (verdict ? verdict + ' · ' : '') + 'от нажатия до ответа ' + secs(took)
+  return (free ? 'свободно' : PHRASES[at]) + ' → ' + (latin(text) || '(пусто)') + ' | ' + (verdict || '-') + ' | от нажатия ' + secs(took)
+}
+function failed(e) {
+  note('СБОЙ ' + e.name + ': ' + e.message)
+  $('sub').textContent = e.name === 'NotAllowedError' || /not-allowed/.test(e.message) ? 'Нет доступа к микрофону: разреши его для ajkula.me и нажми ещё раз.' : 'Не вышло: ' + e.message
 }
 async function speak() {
   if (finish) { finish(); return }
-  const go = $('go')
-  go.disabled = $('next').disabled = $('free').disabled = true
-  $('heard').textContent = ''; $('heard').className = ''; $('sub').textContent = ''
+  const go = $('go'), pressed = performance.now()
+  lock(true); clear('heard'); $('sub').textContent = ''
   try {
     await openMic()
     const taking = record()
@@ -309,33 +364,32 @@ async function speak() {
     go.disabled = true; go.textContent = 'Разбираю…'
     if (!got.spoke) { $('sub').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note('тишина'); return }
     await new Promise((r) => setTimeout(r, 30))
-    const pcm = await prepare(got), t = performance.now(), heard = await recognise(pcm), took = performance.now() - t
-    const wait = performance.now() - got.end
-    let verdict = ''
-    if (!free) {
-      const [m, n] = score(heard, PHRASES[at])
-      verdict = m === n ? 'верно' : m + ' из ' + n + ' слов'
-      $('heard').className = m === n ? 'yes' : 'no'
-    }
-    $('heard').textContent = heard || '(пусто)'
-    $('sub').textContent = (verdict ? verdict + ' · ' : '') + 'разбор ' + secs(took) + ', от последнего слова ' + secs(wait)
-    lines.push((free ? 'свободно' : PHRASES[at]) + ' → ' + (heard || '(пусто)') + ' | ' + (verdict || '-') + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(took) + ', всего ' + secs(wait))
-  } catch (e) {
-    closeMic(); note('СБОЙ ' + e.name + ': ' + e.message)
-    $('sub').textContent = e.name === 'NotAllowedError' ? 'Нет доступа к микрофону: разреши его для ajkula.me и нажми ещё раз.' : 'Не вышло: ' + e.message
-  } finally {
-    go.textContent = 'Говорить'; go.disabled = $('next').disabled = $('free').disabled = false
-    showReport()
-  }
+    const pcm = await prepare(got), t = performance.now(), heard = await recognise(pcm), now = performance.now()
+    lines.push('В браузере: ' + show('heard', [heard], now - pressed) + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(now - t) + ', от последнего слова ' + secs(now - got.end))
+  } catch (e) { closeMic(); failed(e) } finally { go.textContent = 'Говорить'; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 1', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+async function compare() {
+  const b = $('google'), label = b.innerHTML, pressed = performance.now()
+  lock(true); clear('rheard'); $('sub').textContent = ''
+  b.textContent = 'Подожди…'
+  closeMic()   // two listeners at once: Android gives the sound to one of them
+  try {
+    let changed = 0
+    const texts = await rival(() => { b.textContent = RIVAL + ' слушает, говори…' }, (t) => { changed = performance.now(); $('rheard').textContent = latin(t) })
+    const now = performance.now()
+    if (!texts.length) { $('sub').textContent = RIVAL + ' ничего не услышал. Попробуй ещё раз.'; lines.push(RIVAL + ': ' + (free ? 'свободно' : PHRASES[at]) + ' → тишина'); return }
+    lines.push(RIVAL + ': ' + show('rheard', texts, now - pressed) + ' | после последней перемены текста ' + secs(now - changed))
+  } catch (e) { clear('rheard'); failed(e) } finally { b.innerHTML = label; lock(false); showReport() }
+}
+const report = () => ['Распознавание в браузере, страница 2', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
 $('go').onclick = async () => {
   $('go').disabled = true
   try {
     await load()
-    $('intro').hidden = true; $('next').hidden = $('free').hidden = false
+    $('intro').hidden = true; $('next').hidden = $('free').hidden = $('rows').hidden = false
+    $('google').hidden = $('rrow').hidden = !Rec
     $('go').textContent = 'Говорить'; $('go').onclick = speak
     ask()
   } catch (e) {
@@ -346,6 +400,7 @@ $('go').onclick = async () => {
   }
   $('go').disabled = false
 }
+$('google').onclick = compare
 $('next').onclick = () => { if (!free) at = (at + 1) % PHRASES.length; free = false; ask() }
 $('free').onclick = () => { free = true; ask() }
 $('post').onclick = async () => {
