@@ -138,6 +138,24 @@ function features(pcm) {
   return { data: out, frames: T, length: L }
 }
 
+/* ---- the engine's memory ----
+   The engine asks for room to grow to 4 GB, and an old iPad refuses at once
+   (Safari 16.6.2, "RangeError: Out of memory", 24.12.2026), though the model
+   takes 334 MB. So it gets a ceiling that is enough, or the next one. */
+const PAGE = 65536, CEILINGS_MB = [640, 512, 400]
+let heap = null
+const RealMemory = WebAssembly.Memory
+WebAssembly.Memory = function (want) {
+  if (!want.maximum || want.maximum * PAGE <= CEILINGS_MB[0] * 1048576) return new RealMemory(want)
+  let refusal
+  for (const mb of CEILINGS_MB) {
+    try { heap = new RealMemory({ ...want, maximum: mb * 16 }); note('движку дано до ' + mb + ' МБ'); return heap } catch (e) { refusal = e; note(mb + ' МБ не дали: ' + e.message) }
+  }
+  throw refusal
+}
+WebAssembly.Memory.prototype = RealMemory.prototype
+const heapMb = () => heap ? Math.round(heap.buffer.byteLength / 1048576) + ' МБ' : '?'
+
 /* ---- the model ---- */
 let session, vocab
 function script(src, integrity) {
@@ -179,11 +197,12 @@ async function load() {
   const v = await fetch(MODEL + 'vocab.txt')
   if (!v.ok) throw new Error('словарь модели не скачался, ответ ' + v.status)
   vocab = (await v.text()).trimEnd().split('\n').map((l) => l.slice(0, l.lastIndexOf(' ')))
-  const bytes = await modelBytes()
+  let bytes = await modelBytes()
   $('step').textContent = 'Запускаю…'; $('sub').textContent = ''
   const t = performance.now()
   session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] })
-  note('модель запущена за ' + secs(performance.now() - t))
+  bytes = null
+  note('модель запущена за ' + secs(performance.now() - t) + ', занято ' + heapMb())
   $('bar').hidden = true
 }
 async function recognise(pcm) {
@@ -440,7 +459,7 @@ async function compare() {
     answer('theirs', 'gstate', all.reduce((a, c) => count(c) > count(a) ? c : a), RIVAL, 'услышано «' + texts.map(latin).join('» / «') + '», от нажатия ' + secs(performance.now() - pressed))
   } catch (e) { paint('theirs', []); failed('gstate', e) } finally { b.textContent = 'Говорить'; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 5', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+const report = () => ['Распознавание в браузере, страница 6', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
 $('start').onclick = async () => {
