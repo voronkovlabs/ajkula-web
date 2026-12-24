@@ -63,8 +63,8 @@
 <script>
 'use strict'
 const $ = (id) => document.getElementById(id)
-const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
-const ORT_SRI = 'sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8'
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/' // not newer: 1.24.1 and later fail in Safari before 17.5, onnxruntime issue 33426
+const ORT_SRI = 'sha384-GSOBGQg6kVsuMyYDF1UYiugU8KYEJbLtrPF9QBOQHugO+rqTdyBe+Fay31Jb/KRJ'
 const MODEL = 'https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconformer_hybrid_large_pc_onnx/resolve/9f65d0e57edb24dba08d02635aa04ea091c345d9/'
 const MODEL_BYTES = 131255950, CACHE = 'ajkula-govor-1', RATE = 16000
 const PHRASES = ['Dobar dan', 'Kako se zoveš?', 'Hvala lijepo', 'Gdje je plaža?', 'Koliko košta?', 'Dvije kafe, molim', 'Ne razumijem',
@@ -188,6 +188,46 @@ async function modelBytes() {
   if (cache) try { await cache.put(url, new Response(out)) } catch (e) { note('не сохранилась: ' + e.message) }
   return out
 }
+/* Engine 1.23.2 has no ConvInteger for signed weights. Weights + 128 with zero point 128 are the same numbers, unsigned.
+   Works in place on the ONNX file (protobuf); no length changes. Returns how many weights it turned. */
+function unsignConv(b) {
+  const text = new TextDecoder()
+  let at = 0
+  const varint = () => { let v = 0, k = 1, c; do { c = b[at++]; v += (c & 127) * k; k *= 128 } while (c & 128); return v }
+  const fields = function* (from, to) {
+    for (at = from; at < to;) {
+      const start = at, key = varint(), kind = key & 7
+      let size = 0
+      if (kind === 0) { const p = at; varint(); size = at - p; at = p } else size = kind === 2 ? varint() : kind === 5 ? 4 : 8
+      const f = { id: key >> 3, start, from: at, to: at + size }
+      yield f
+      at = f.to
+    }
+  }
+  const str = (f) => text.decode(b.subarray(f.from, f.to))
+  const weights = new Set(), zeros = new Set(), tensors = []
+  for (const g of fields(0, b.length)) if (g.id === 7) for (const f of fields(g.from, g.to)) {
+    if (f.id === 5) tensors.push(f)
+    if (f.id !== 1) continue
+    const inputs = []; let op = ''
+    for (const n of fields(f.from, f.to)) { if (n.id === 1) inputs.push(str(n)); if (n.id === 4) op = str(n) }
+    if (op === 'ConvInteger') { weights.add(inputs[1]); zeros.add(inputs[3]) }
+  }
+  let turned = 0
+  for (const t of tensors) {
+    let name = '', type, raw, ints
+    for (const f of fields(t.from, t.to)) { if (f.id === 8) name = str(f); if (f.id === 2) type = f; if (f.id === 9) raw = f; if (f.id === 5) ints = f }
+    if (!weights.has(name) && !zeros.has(name)) continue
+    if (b[type.from] !== 3) throw new Error('unsignConv: ' + name)
+    b[type.from] = 2
+    if (weights.has(name)) { for (let i = raw.from; i < raw.to; i++) b[i] ^= 128; turned++; continue }
+    // the zero point: int32_data [0] (2a 01 00) becomes raw_data [128] (4a 01 80)
+    if (!ints || ints.to - ints.from !== 1 || b[ints.from] !== 0) throw new Error('unsignConv: ' + name)
+    b[ints.start] = 0x4a; b[ints.from] = 128
+  }
+  return turned
+}
+
 async function load() {
   $('bar').hidden = false
   $('step').textContent = 'Скачиваю…'
@@ -198,10 +238,13 @@ async function load() {
   if (!v.ok) throw new Error('словарь модели не скачался, ответ ' + v.status)
   vocab = (await v.text()).trimEnd().split('\n').map((l) => l.slice(0, l.lastIndexOf(' ')))
   let bytes = await modelBytes()
-  $('step').textContent = 'Запускаю…'; $('sub').textContent = ''
+  $('step').textContent = 'Запускаю…'; $('sub').textContent = 'На старом iPad это может занять пару минут'
+  await new Promise((done) => setTimeout(done, 50)) // let the words be drawn
+  unsignConv(bytes)
   const t = performance.now()
   session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] })
   bytes = null
+  $('sub').textContent = ''
   note('модель запущена за ' + secs(performance.now() - t) + ', занято ' + heapMb())
   $('bar').hidden = true
 }
@@ -459,7 +502,7 @@ async function compare() {
     answer('theirs', 'gstate', all.reduce((a, c) => count(c) > count(a) ? c : a), RIVAL, 'услышано «' + texts.map(latin).join('» / «') + '», от нажатия ' + secs(performance.now() - pressed))
   } catch (e) { paint('theirs', []); failed('gstate', e) } finally { b.textContent = 'Говорить'; lock(false); showReport() }
 }
-const report = () => ['Распознавание в браузере, страница 6', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+const report = () => ['Распознавание в браузере, страница 7', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
 function showReport() { $('report').textContent = report(); $('send').hidden = false }
 
 $('start').onclick = async () => {
