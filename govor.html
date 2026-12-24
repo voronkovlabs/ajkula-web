@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!-- A trial of speech recognition inside the browser (owner, 24.12.2026),
+     README "Recognition inside the browser". Not linked from the app and not
+     in the APK: tools/site.sh puts it at ajkula.me/govor.html. The voice never
+     leaves the page: the model is downloaded and runs here, and connect-src
+     below allows no address but the model's, the engine's and, for the report
+     sent by its button, the feedback Worker's. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://ajkula-feedback.svoronkov.workers.dev">
+<title>Распознавание в браузере · Ajkula</title>
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0b121e; color: #e8edf5; font: 17px/1.45 -apple-system, system-ui, sans-serif }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px }
+  h1 { font-size: 24px; margin: 0 0 12px }
+  #step { color: #f0b040; font-size: 14px; min-height: 20px }
+  #big { font-size: 34px; font-weight: 600; line-height: 1.2; margin: 20px 0 6px; min-height: 42px }
+  #heard { font-size: 20px; min-height: 30px; margin-top: 12px }
+  #sub { color: #a9b6ca; min-height: 26px }
+  .yes { color: #5fd38a } .no { color: #ff8a7a }
+  #bar { height: 8px; border-radius: 4px; background: #1c2740; overflow: hidden; margin: 14px 0 }
+  #bar i { display: block; height: 100%; width: 0; background: #f0b040 }
+  button { width: 100%; padding: 16px; border: 0; border-radius: 14px; background: #f0b040; color: #14100a; font: 600 18px system-ui; margin-top: 16px }
+  button.second { background: #1c2740; color: #e8edf5 }
+  button:disabled { opacity: .5 }
+  input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #2b3a58; background: #141d30; color: #e8edf5; font-size: 17px; margin-top: 12px }
+  pre { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; color: #8fa0ba; background: #101829; border-radius: 12px; padding: 12px }
+  .small { font-size: 14px; color: #a9b6ca } a { color: #f0b040 } [hidden] { display: none !important }
+</style>
+</head>
+<body><main>
+  <h1>Распознавание в браузере</h1>
+  <div id="intro">
+    <p>Речь разбирается прямо на этом устройстве. Твой голос никуда не отправляется.</p>
+    <p>При первом запуске скачается модель, около 145 МБ, поэтому лучше по Wi-Fi. Потом она берётся из памяти браузера.</p>
+  </div>
+  <div id="step"></div>
+  <div id="bar" hidden><i></i></div>
+  <div id="big"></div>
+  <div id="heard"></div>
+  <div id="sub"></div>
+  <button id="go">Скачать и начать</button>
+  <button id="next" class="second" hidden>Другая фраза</button>
+  <button id="free" class="second" hidden>Сказать что угодно</button>
+  <div id="send" hidden>
+    <h2 style="font-size:19px;margin:32px 0 0">Отчёт</h2>
+    <p class="small">В нём время, версия браузера и распознанный текст, без голоса. Уходит только по кнопке:</p>
+    <pre id="report"></pre>
+    <input id="model" placeholder="Модель и версия iOS, например iPad 5, iOS 16.6" autocomplete="off" maxlength="120">
+    <button id="post" class="second">Отправить отчёт</button>
+    <p id="sent"></p>
+  </div>
+  <p class="small">Модель: <a href="https://huggingface.co/nvidia/stt_hr_fastconformer_hybrid_large_pc">NVIDIA FastConformer, хорватская</a>, лицензия CC BY 4.0, в <a href="https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconformer_hybrid_large_pc_onnx">сборке OpenVoiceOS</a>.</p>
+</main>
+<script>
+'use strict'
+const $ = (id) => document.getElementById(id)
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
+const ORT_SRI = 'sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8'
+const MODEL = 'https://huggingface.co/OpenVoiceOS-Model-Exports/stt_hr_fastconformer_hybrid_large_pc_onnx/resolve/9f65d0e57edb24dba08d02635aa04ea091c345d9/'
+const MODEL_BYTES = 131255950, CACHE = 'ajkula-govor-1', RATE = 16000
+const PHRASES = ['Dobar dan', 'Kako se zoveš?', 'Hvala lijepo', 'Gdje je plaža?', 'Koliko košta?', 'Dvije kafe, molim', 'Ne razumijem',
+  'Govorim malo crnogorski', 'Imate li slobodnu sobu?', 'Danas je lijepo vrijeme', 'Hoću da kupim hljeb i mlijeko', 'Žena', 'Kuća', 'Doviđenja']
+
+const log = [], lines = [], born = performance.now()
+const secs = (ms) => (ms / 1000).toFixed(1) + ' с'
+const note = (s) => log.push(((performance.now() - born) / 1000).toFixed(1) + ' ' + s)
+addEventListener('error', (e) => note('СБОЙ ' + e.message))
+addEventListener('unhandledrejection', (e) => note('СБОЙ ' + (e.reason && e.reason.message || e.reason)))
+
+/* ---- NeMo's features: 80 slaney mels, each normalised over the phrase ---- */
+const N = 512, WIN = 400, HOP = 160, M = 80
+const hz2mel = (f) => f < 1000 ? f * 3 / 200 : 15 + Math.log(f / 1000) * 27 / Math.log(6.4)
+const mel2hz = (m) => m < 15 ? m * 200 / 3 : 1000 * Math.exp((m - 15) * Math.log(6.4) / 27)
+const BANK = (() => {
+  const top = hz2mel(RATE / 2), e = Array.from({ length: M + 2 }, (_, i) => mel2hz(top * i / (M + 1)))
+  return Array.from({ length: M }, (_, m) => {
+    const out = [], a = e[m], b = e[m + 1], c = e[m + 2]
+    for (let k = 0; k <= N / 2; k++) {
+      const f = k * RATE / N, w = Math.min((f - a) / (b - a), (c - f) / (c - b)) * 2 / (c - a)
+      if (w > 0) out.push([k, w])
+    }
+    return out
+  })
+})()
+const HANN = Float64Array.from({ length: N }, (_, i) => {
+  const j = i - (N - WIN) / 2
+  return j < 0 || j >= WIN ? 0 : 0.5 - 0.5 * Math.cos(2 * Math.PI * j / (WIN - 1))
+})
+function fft(re, im) {
+  const n = re.length
+  for (let i = 1, j = 0; i < n; i++) {
+    let b = n >> 1
+    for (; j & b; b >>= 1) j ^= b
+    j ^= b
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t }
+  }
+  for (let l = 2; l <= n; l <<= 1) {
+    const h = l >> 1
+    for (let k = 0; k < h; k++) {
+      const a = -2 * Math.PI * k / l, c = Math.cos(a), s = Math.sin(a)
+      for (let i = k; i < n; i += l) {
+        const q = i + h, x = re[q] * c - im[q] * s, y = re[q] * s + im[q] * c
+        re[q] = re[i] - x; im[q] = im[i] - y; re[i] += x; im[i] += y
+      }
+    }
+  }
+}
+function features(pcm) {
+  const x = new Float64Array(pcm.length + N)
+  for (let i = 0; i < pcm.length; i++) x[i + N / 2] = i ? pcm[i] - 0.97 * pcm[i - 1] : pcm[i]
+  const T = Math.floor(pcm.length / HOP) + 1, L = T - 1, out = new Float32Array(M * T), re = new Float64Array(N), im = new Float64Array(N)
+  for (let t = 0; t < T; t++) {
+    for (let i = 0; i < N; i++) { re[i] = (x[t * HOP + i] || 0) * HANN[i]; im[i] = 0 }
+    fft(re, im)
+    for (let m = 0; m < M; m++) {
+      let s = 0
+      for (const [k, w] of BANK[m]) s += w * (re[k] * re[k] + im[k] * im[k])
+      out[m * T + t] = Math.log(s + 2 ** -24)
+    }
+  }
+  for (let m = 0; m < M; m++) {
+    let mean = 0, v = 0
+    for (let t = 0; t < L; t++) mean += out[m * T + t]
+    mean /= L
+    for (let t = 0; t < L; t++) v += (out[m * T + t] - mean) ** 2
+    const d = Math.sqrt(v / (L - 1)) + 1e-5
+    for (let t = 0; t < T; t++) out[m * T + t] = t < L ? (out[m * T + t] - mean) / d : 0
+  }
+  return { data: out, frames: T, length: L }
+}
+
+/* ---- the model ---- */
+let session, vocab
+function script(src, integrity) {
+  return new Promise((ok, bad) => {
+    const s = document.createElement('script')
+    s.src = src; s.integrity = integrity; s.crossOrigin = 'anonymous'
+    s.onload = ok; s.onerror = () => bad(new Error('движок не загрузился'))
+    document.head.appendChild(s)
+  })
+}
+const progress = (part) => { $('bar').firstElementChild.style.width = Math.round(part * 100) + '%' }
+async function modelBytes() {
+  const url = MODEL + 'model.int8.onnx'
+  let cache = null
+  try { cache = await caches.open(CACHE); const hit = await cache.match(url); if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); if (b.length === MODEL_BYTES) { note('модель из памяти браузера'); return b } } } catch (e) { note('память браузера: ' + e.message) }
+  const t = performance.now(), r = await fetch(url)
+  if (!r.ok) throw new Error('модель не скачалась, ответ ' + r.status)
+  const out = new Uint8Array(MODEL_BYTES), reader = r.body.getReader()
+  let at = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (at + value.length > MODEL_BYTES) throw new Error('модель не того размера')
+    out.set(value, at); at += value.length
+    progress(at / MODEL_BYTES)
+    $('sub').textContent = Math.round(at / 1e6) + ' из 131 МБ'
+  }
+  if (at !== MODEL_BYTES) throw new Error('модель скачалась не целиком')
+  note('модель скачана за ' + secs(performance.now() - t))
+  if (cache) try { await cache.put(url, new Response(out)) } catch (e) { note('не сохранилась: ' + e.message) }
+  return out
+}
+async function load() {
+  $('bar').hidden = false
+  $('step').textContent = 'Скачиваю модель…'
+  await script(ORT + 'ort.wasm.min.js', ORT_SRI)
+  ort.env.wasm.numThreads = 1
+  ort.env.wasm.wasmPaths = ORT
+  const v = await fetch(MODEL + 'vocab.txt')
+  if (!v.ok) throw new Error('словарь модели не скачался, ответ ' + v.status)
+  vocab = (await v.text()).trimEnd().split('\n').map((l) => l.slice(0, l.lastIndexOf(' ')))
+  const bytes = await modelBytes()
+  $('step').textContent = 'Запускаю модель…'; $('sub').textContent = ''
+  const t = performance.now()
+  session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] })
+  note('модель запущена за ' + secs(performance.now() - t))
+  $('bar').hidden = true
+}
+async function recognise(pcm) {
+  const f = features(pcm)
+  const r = await session.run({
+    audio_signal: new ort.Tensor('float32', f.data, [1, M, f.frames]),
+    length: new ort.Tensor('int64', BigInt64Array.of(BigInt(f.length)), [1]),
+  })
+  const lp = r.logprobs.data, [, T, V] = r.logprobs.dims
+  let s = '', last = -1
+  for (let t = 0; t < T; t++) {
+    let b = 0
+    for (let v = 1; v < V; v++) if (lp[t * V + v] > lp[t * V + b]) b = v
+    if (b !== last && b !== V - 1 && b !== 0) s += vocab[b]
+    last = b
+  }
+  return s.replace(/▁/g, ' ').replace(/\s+([.,?])/g, '$1').replace(/^[\s.,?]+/, '').trim()
+}
+
+/* ---- the comparison: the idea of LocalCheck, without numbers and units ---- */
+const words = (s) => s.toLowerCase().replace(/[^\p{L} ]/gu, ' ').replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'dj')
+  .replace(/ije|je/g, 'e').split(/\s+/).filter(Boolean)
+function distance(a, b) {
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]
+    for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), p[j] + 1, c[j - 1] + 1)
+    p = c
+  }
+  return p[b.length]
+}
+const close = (a, b) => { const n = Math.max(a.length, b.length); return distance(a, b) <= (n < 4 ? 0 : n < 7 ? 1 : 2) }
+function score(heard, expected) {
+  const w = words(expected), g = words(heard)
+  if (w.join('') === g.join('')) return [w.length, w.length]
+  const dp = Array.from({ length: w.length + 1 }, () => new Array(g.length + 1).fill(0))
+  w.forEach((a, i) => g.forEach((b, j) => { dp[i + 1][j + 1] = close(a, b) ? dp[i][j] + 1 : Math.max(dp[i][j + 1], dp[i + 1][j]) }))
+  return [dp[w.length][g.length], w.length]
+}
+
+/* ---- the microphone: open between phrases, so no first word is lost ---- */
+let ctx, stream, feed = null
+const TAP = 'class T extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice());return true}}registerProcessor("tap",T)'
+async function openMic() {
+  if (stream && stream.getTracks()[0].readyState === 'live' && ctx.state === 'running') return
+  const t = performance.now()
+  closeMic()
+  const C = window.AudioContext || window.webkitAudioContext
+  ctx = new C()
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true } })
+  await ctx.resume()
+  const url = URL.createObjectURL(new Blob([TAP], { type: 'text/javascript' }))
+  await ctx.audioWorklet.addModule(url)
+  const tap = new AudioWorkletNode(ctx, 'tap'), mute = ctx.createGain()
+  mute.gain.value = 0
+  tap.port.onmessage = (e) => { if (feed) feed(e.data) }
+  ctx.createMediaStreamSource(stream).connect(tap); tap.connect(mute); mute.connect(ctx.destination)
+  note('микрофон открыт за ' + secs(performance.now() - t) + ', ' + ctx.sampleRate + ' Гц')
+}
+function closeMic() {
+  if (stream) stream.getTracks().forEach((t) => t.stop())
+  if (ctx) ctx.close().catch(() => {})
+  stream = ctx = null
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (finish) finish(); closeMic() } })
+
+let finish = null
+/** Until 0.9 s of quiet after speech, a press of the button, 8 s without a word or 15 s in all. */
+function record() {
+  return new Promise((done) => {
+    const parts = [], rate = ctx.sampleRate, started = performance.now()
+    let peak = 0.004, spoke = 0, lastLoud = 0, total = 0, sum = 0, n = 0
+    const timer = setTimeout(() => finish && finish(), 15500)
+    finish = () => {
+      finish = null; feed = null; clearTimeout(timer)
+      const all = new Float32Array(total)
+      let at = 0
+      for (const p of parts) { all.set(p, at); at += p.length }
+      done({ pcm: all, rate, spoke: spoke > 0.12, end: lastLoud || performance.now() })
+    }
+    feed = (chunk) => {
+      parts.push(chunk); total += chunk.length
+      for (const v of chunk) { sum += v * v; n++ }
+      if (n < rate * 0.03) return
+      const level = Math.sqrt(sum / n), took = n / rate, now = performance.now()
+      sum = 0; n = 0
+      peak = Math.max(peak, level)
+      if (level > Math.max(0.006, peak * 0.12)) { spoke += took; lastLoud = now }
+      if (finish && ((spoke > 0.12 && now - lastLoud > 900) || (spoke <= 0.12 && now - started > 8000) || now - started > 15000)) finish()
+    }
+  })
+}
+/** Silence around the speech cut to 0.1 s, then 16 kHz. */
+async function prepare({ pcm, rate }) {
+  let top = 0, a = 0, b = pcm.length
+  for (const v of pcm) top = Math.max(top, Math.abs(v))
+  while (a < b && Math.abs(pcm[a]) < top * 0.05) a++
+  while (b > a && Math.abs(pcm[b - 1]) < top * 0.05) b--
+  const pad = Math.round(rate * 0.1), cut = pcm.slice(Math.max(0, a - pad), Math.min(pcm.length, b + pad))
+  if (rate === RATE) return cut
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext
+  const off = new O(1, Math.ceil(cut.length * RATE / rate), RATE), buf = off.createBuffer(1, cut.length, rate)
+  buf.getChannelData(0).set(cut)
+  const src = off.createBufferSource()
+  src.buffer = buf; src.connect(off.destination); src.start()
+  return (await off.startRendering()).getChannelData(0)
+}
+
+/* ---- the screen ---- */
+let at = 0, free = false
+function ask() {
+  $('step').textContent = free ? 'Любая фраза по-черногорски' : 'Прочитай вслух'
+  $('big').textContent = free ? '…' : PHRASES[at]
+  $('heard').textContent = ''; $('heard').className = ''; $('sub').textContent = ''
+}
+async function speak() {
+  if (finish) { finish(); return }
+  const go = $('go')
+  go.disabled = $('next').disabled = $('free').disabled = true
+  $('heard').textContent = ''; $('heard').className = ''; $('sub').textContent = ''
+  try {
+    await openMic()
+    const taking = record()
+    go.textContent = 'Говори… (нажми, когда закончишь)'; go.disabled = false
+    const got = await taking
+    go.disabled = true; go.textContent = 'Разбираю…'
+    if (!got.spoke) { $('sub').textContent = 'Ничего не слышно. Попробуй ещё раз.'; note('тишина'); return }
+    await new Promise((r) => setTimeout(r, 30))
+    const pcm = await prepare(got), t = performance.now(), heard = await recognise(pcm), took = performance.now() - t
+    const wait = performance.now() - got.end
+    let verdict = ''
+    if (!free) {
+      const [m, n] = score(heard, PHRASES[at])
+      verdict = m === n ? 'верно' : m + ' из ' + n + ' слов'
+      $('heard').className = m === n ? 'yes' : 'no'
+    }
+    $('heard').textContent = heard || '(пусто)'
+    $('sub').textContent = (verdict ? verdict + ' · ' : '') + 'разбор ' + secs(took) + ', от последнего слова ' + secs(wait)
+    lines.push((free ? 'свободно' : PHRASES[at]) + ' → ' + (heard || '(пусто)') + ' | ' + (verdict || '-') + ' | речь ' + secs(pcm.length / 16) + ', разбор ' + secs(took) + ', всего ' + secs(wait))
+  } catch (e) {
+    closeMic(); note('СБОЙ ' + e.name + ': ' + e.message)
+    $('sub').textContent = e.name === 'NotAllowedError' ? 'Нет доступа к микрофону: разреши его для ajkula.me и нажми ещё раз.' : 'Не вышло: ' + e.message
+  } finally {
+    go.textContent = 'Говорить'; go.disabled = $('next').disabled = $('free').disabled = false
+    showReport()
+  }
+}
+const report = () => ['Распознавание в браузере, страница 1', navigator.userAgent, 'касаний ' + navigator.maxTouchPoints, '', ...lines, '', ...log].join('\n')
+function showReport() { $('report').textContent = report(); $('send').hidden = false }
+
+$('go').onclick = async () => {
+  $('go').disabled = true
+  try {
+    await load()
+    $('intro').hidden = true; $('next').hidden = $('free').hidden = false
+    $('go').textContent = 'Говорить'; $('go').onclick = speak
+    ask()
+  } catch (e) {
+    note('СБОЙ ' + e.name + ': ' + e.message)
+    $('bar').hidden = true; $('step').textContent = 'Модель не запустилась'
+    $('sub').textContent = e.message + '. Нажми ещё раз или отправь отчёт.'
+    showReport()
+  }
+  $('go').disabled = false
+}
+$('next').onclick = () => { if (!free) at = (at + 1) % PHRASES.length; free = false; ask() }
+$('free').onclick = () => { free = true; ask() }
+$('post').onclick = async () => {
+  const b = $('post'), model = $('model').value.trim()
+  b.disabled = true; $('sent').textContent = 'Отправляю…'
+  try {
+    const r = await fetch('https://ajkula-feedback.svoronkov.workers.dev/issue', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: '[распознавание] ' + (model || 'модель не указана'), body: '```\n' + (model + '\n' + report()).replace(/```/g, '') + '\n```', labels: ['заметка', 'сайт'] }),
+    })
+    const d = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(d.error || 'ответ ' + r.status)
+    $('sent').textContent = 'Отправлено, спасибо!'
+  } catch (e) { $('sent').textContent = 'Не отправилось: ' + e.message }
+  b.disabled = false
+}
+</script>
+</body></html>
