@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сербский язык с нуля: бесплатный курс для начинающих | Ajkula</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Бесплатный курс сербского для начинающих, на русском: 74 урока с озвучкой, фразы для магазина и кафе, истории и проверка произношения. Без регистрации." />
+    <link rel="canonical" href="https://ajkula.me/dev/sr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ajkula" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Сербский язык с нуля: бесплатный курс для начинающих | Ajkula" />
+    <meta property="og:description" content="Бесплатный курс сербского для начинающих, на русском: 74 урока с озвучкой, фразы для магазина и кафе, истории и проверка произношения. Без регистрации." />
+    <meta property="og:url" content="https://ajkula.me/dev/sr/" />
+    <meta property="og:image" content="https://ajkula.me/dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <style>
+      :root { --ink: #F1F6FB; --card: #FFFFFF; --paper: #16253A; --muted: #4E6178; --accent: #0B5E86; --on: #FFFFFF; --line: #CFDEEE; color-scheme: light dark }
+      @media (prefers-color-scheme: dark) { :root { --ink: #0B1220; --card: #121C2E; --paper: #E8EEF7; --muted: #A0B2CA; --accent: #F2B544; --on: #14100A; --line: #2A3C58 } }
+      * { box-sizing: border-box }
+      body { margin: 0; background: var(--ink); color: var(--paper); font: 17px/1.55 Roboto, "Noto Sans", system-ui, sans-serif }
+      main { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px }
+      .brand { display: flex; align-items: center; gap: 12px; color: var(--muted); font-weight: 600 }
+      .brand img { width: 48px; height: 48px; border-radius: 12px }
+      h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.15; margin: 24px 0 12px; text-wrap: balance }
+      h2 { font-size: 24px; line-height: 1.25; margin: 44px 0 12px }
+      h3 { font-size: 17px; margin: 20px 0 6px }
+      p { margin: 0 0 12px } a { color: var(--accent) }
+      .go { display: block; width: fit-content; margin: 24px 0 10px; padding: 15px 28px; border-radius: 14px; background: var(--accent); color: var(--on); font-weight: 600; font-size: 18px; text-decoration: none }
+      .small { color: var(--muted); font-size: 15px }
+      .phrases { list-style: none; margin: 0; padding: 0; border-radius: 16px; background: var(--card); border: 1px solid var(--line) }
+      .phrases li { display: flex; align-items: center; gap: 14px; padding: 12px 16px } .phrases li + li { border-top: 1px solid var(--line) }
+      .phrases b, .phrases span { display: block } .phrases span { color: var(--muted); font-size: 15px } .phrases .cyr { color: var(--paper) }
+      .play { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent); cursor: pointer; display: grid; place-items: center }
+      .play::before { content: ""; margin-left: 3px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--on) }
+      .mute .play { display: none }
+      table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line) } th { color: var(--muted); font-weight: 500; font-size: 15px }
+      ol { margin: 0; padding-left: 34px } summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 0 }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    </style>
+    
+  </head>
+  <body>
+    <main>
+      <div class="brand"><img src="../icons/icon-192.png" alt="" width="48" height="48" />Ajkula</div>
+      <h1>Сербский язык с нуля</h1>
+      <p>Бесплатный курс для тех, кто говорит по-русски и живёт в Сербии или собирается туда. Начинаешь с простых слов и коротких фраз, а грамматика приходит по ходу дела, на примерах.</p>
+      <a class="go" href="../?lang=sr">Начать первый урок</a>
+      <p class="small">Открывается прямо в браузере на телефоне и компьютере. Регистрация не нужна.</p>
+
+      <h2>Несколько фраз на каждый день</h2>
+      <p id="listen">Нажми на кнопку и послушай, как это звучит по-сербски.</p>
+      <ul class="phrases">
+<li><button class="play" data-src="../voice-sr/../../voice-sr/3e16e230a39c.webm" aria-label="Послушать: Dobar dan!"></button><div><b lang="sr-Latn">Dobar dan!</b><span class="cyr" lang="sr-Cyrl">Добар дан!</span><span>Добрый день!</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/cf8c90eaaea2.webm" aria-label="Послушать: Jednu kafu, molim vas."></button><div><b lang="sr-Latn">Jednu kafu, molim vas.</b><span class="cyr" lang="sr-Cyrl">Једну кафу, молим вас.</span><span>Один кофе, пожалуйста.</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/017f1b45ad02.webm" aria-label="Послушать: Koliko košta ovaj sir?"></button><div><b lang="sr-Latn">Koliko košta ovaj sir?</b><span class="cyr" lang="sr-Cyrl">Колико кошта овај сир?</span><span>Сколько стоит этот сыр?</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/80d552c4e128.webm" aria-label="Послушать: Mogu li karticom?"></button><div><b lang="sr-Latn">Mogu li karticom?</b><span class="cyr" lang="sr-Cyrl">Могу ли картицом?</span><span>Можно картой?</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/daf9f9523eda.webm" aria-label="Послушать: Račun, molim vas."></button><div><b lang="sr-Latn">Račun, molim vas.</b><span class="cyr" lang="sr-Cyrl">Рачун, молим вас.</span><span>Счёт, пожалуйста.</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/d133127bbeca.webm" aria-label="Послушать: Hvala, a gde je apoteka?"></button><div><b lang="sr-Latn">Hvala, a gde je apoteka?</b><span class="cyr" lang="sr-Cyrl">Хвала, а где је апотека?</span><span>Спасибо, а где аптека?</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/ebcad8b4a0bd.webm" aria-label="Послушать: Govorim malo srpski."></button><div><b lang="sr-Latn">Govorim malo srpski.</b><span class="cyr" lang="sr-Cyrl">Говорим мало српски.</span><span>Я немного говорю по-сербски.</span></div></li>
+<li><button class="play" data-src="../voice-sr/../../voice-sr/5431c1d409d9.webm" aria-label="Послушать: Hvala, vidimo se sutra."></button><div><b lang="sr-Latn">Hvala, vidimo se sutra.</b><span class="cyr" lang="sr-Cyrl">Хвала, видимо се сутра.</span><span>Спасибо, увидимся завтра.</span></div></li>
+      </ul>
+
+      <h2>Что есть в курсе</h2>
+      <p><b>74 урока</b> по нарастающей: кафе и магазин, дом и семья, время и числа, прошедшее и будущее. Все фразы озвучены.</p>
+      <p><b>35 историй</b> для чтения и пересказа вслух, в том числе диалоги.</p>
+      <p><b>Проверка произношения.</b> Читаешь фразу в микрофон, и узнанные слова становятся зелёными.</p>
+      <p><b>Повторение.</b> Слова возвращаются, когда их пора вспомнить, пока не запомнятся.</p>
+
+      <h2>Черногорский и сербский: в чём разница</h2>
+      <p>Языки очень близкие, и люди свободно понимают друг друга. Заметнее всего то, как звучат некоторые слова:</p>
+      <table>
+        <thead><tr><th>Черногорский</th><th>Сербский</th><th>По-русски</th></tr></thead>
+        <tbody>
+<tr><td lang="sr-Latn">mlijeko</td><td lang="sr-Latn">mleko</td><td>молоко</td></tr>
+<tr><td lang="sr-Latn">hljeb</td><td lang="sr-Latn">hleb</td><td>хлеб</td></tr>
+<tr><td lang="sr-Latn">dijete</td><td lang="sr-Latn">dete</td><td>ребёнок</td></tr>
+<tr><td lang="sr-Latn">lijepo</td><td lang="sr-Latn">lepo</td><td>красиво</td></tr>
+<tr><td lang="sr-Latn">snijeg</td><td lang="sr-Latn">sneg</td><td>снег</td></tr>
+<tr><td lang="sr-Latn">gdje</td><td lang="sr-Latn">gde</td><td>где</td></tr>
+<tr><td lang="sr-Latn">sjutra</td><td lang="sr-Latn">sutra</td><td>завтра</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 14px">В курсе можно выбрать любой вариант и сменить его в настройках, прогресс при этом сохранится. <a href="../me/">Черногорский язык с нуля</a></p>
+
+      <h2>Латиница или кириллица?</h2>
+      <p>В Сербии пишут и кириллицей, и латиницей. Курс начинается с латиницы, кириллицу можно включить в настройках, а ответы принимаются в любом алфавите.</p>
+
+      <h2>Программа</h2>
+      <details>
+        <summary>Показать все уроки</summary>
+<h3>Раздел 1</h3>
+<ol start="1"><li>Я, ты и магазин</li><li>Он, она и животные</li><li>Мы, вы и семья</li><li>Они, взрослые и животные</li><li>Акула, черепаха и яблоко</li><li>Мы едим: pomfrit и pljeskavica</li><li>Я ем, ты ешь. Семья и счёт</li><li>Дерево растёт, кошка спит. Gde si?</li><li>Мой сын плохо спит. Dobar dan!</li><li>Три черепахи едят одну котлету</li><li>Dva piva i tri praseta. Наш, ваш, их</li><li>Свинья и три поросёнка. Doviđenja!</li><li>Šta je ovo? Kako si?</li></ol>
+<h3>Раздел 2</h3>
+<ol start="14"><li>Nisam, nisi, nije. Polako!</li><li>Кошки варят похлёбку. Je li bilo ukusno?</li><li>Igram sa prijateljem. Laku noć!</li><li>Je li? — Jeste! Volim pomfrit. Prijatno!</li><li>Hoću pastu, neću suši!</li><li>Skupo i jeftino. Puno posla!</li><li>Где и куда. Jeste li kod kuće?</li><li>Treba li vam neka pomoć?</li><li>Odakle si? Leto i zima</li><li>Koliko mačaka ima na krevetu?</li><li>Gladan kao vuk</li><li>Zovem se Tiburon</li><li>Kupujem, putujem, pijem</li><li>Mogu li sesti?</li><li>Kako se ovo kaže na srpskom?</li></ol>
+<h3>Раздел 3</h3>
+<ol start="29"><li>Kad sam bio mali</li><li>Bilo, bili, bile, bila</li><li>Juče, u petak. Pošalji mi lokaciju!</li><li>Gde si bila? Kod kuće, kao i obično</li><li>Dođi kod mene sutra ujutru</li><li>Šaljem pismo, mrzim zimu</li><li>Šta radiš, bre?! Ajkula je išla u kupovinu</li><li>Srećan rođendan! Radujem se</li><li>Krave su bile gladne. Šta nam možete preporučiti?</li><li>Narudžbina i dostava</li><li>Ponavljanje. Nemoj da bacaš tegle!</li><li>Konj u kaputu. Sviđa mi se!</li><li>Nikad nisam videla takvu lepotu</li><li>Nisam znala. Nije ti hladno?</li><li>Kupala sam se. Šališ se!</li><li>Jesi li jela? Došla sam, otišla sam</li><li>Ajkuli se sviđala nova šminka</li><li>Nisam se kupala. Kako mi se sviđa ovaj pas!</li></ol>
+<h3>Раздел 4</h3>
+<ol start="47"><li>Sviđaju mi se. Ja ću spavati!</li><li>Ja ću piti kafu. Piću kafu!</li><li>Ja ću da pijem. Hoćeš li neko piće?</li><li>Mačka će se šminkati. Neću, ne pijem kafu!</li><li>Biće sunčano. Večeras ću biti u gradu</li><li>Pada kiša, obući ću kaput</li><li>Pada sneg. Hoćemo li ići na more?</li><li>Neću spavati. Sutra neće padati kiša</li><li>Zašto će krokodil piti kafu?</li><li>Danas, juče, sutra</li><li>Piti po vremenima. Osam, devet, deset</li><li>Jesti po vremenima. Danas ovako, sutra onako</li><li>Ići po vremenima. Šetalište u Nišu</li><li>Reći po vremenima. Šta je rekla ajkula?</li><li>Nije bilo struje. Ne bacajte smeće!</li><li>Meni da, a tebi? Mi i meni</li><li>Nama je lepo, a vama? Nam i nama</li><li>Čuješ li me? Me i mene</li><li>Krokodil se zaljubio. Ga i njega, je i nju</li><li>Kakav lep cvet! Nas, vas, ih</li></ol>
+<h3>Раздел 5</h3>
+<ol start="67"><li>Koliko je sati? Vreme i sat</li><li>Od osam do dvadeset. Brojevi do dvadeset</li><li>Koliko često? Uvek, ponekad, retko</li><li>Sedamdeset tri krokodila. Brojevi do devedeset</li><li>Sto dvadeset pet evra. Stotine, kupiti i platiti</li><li>Devetsto devedeset devet evra. Do hiljadu, misliti i želeti</li><li>Rano, kasno, uskoro. Hiljade i milion</li><li>Htela bih… Želje i molbe</li></ol>
+      </details>
+
+      <a class="go" href="../?lang=sr">Начать первый урок</a>
+    </main>
+    <script>
+      const audio = new Audio()
+      // An old browser without this sound format gets the phrases without buttons.
+      if (!audio.canPlayType('audio/webm; codecs=opus')) { document.body.classList.add('mute'); document.getElementById('listen').remove() }
+      for (const b of document.querySelectorAll('.play')) b.onclick = () => { audio.src = b.dataset.src; audio.play().catch(() => {}) }
+    </script>
+  </body>
+</html>
