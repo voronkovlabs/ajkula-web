@@ -1,0 +1,453 @@
+{
+  "id": "k73",
+  "title": "Rano, kasno, uskoro. Hiljade i milion",
+  "exercises": [
+    {
+      "id": "k73e01",
+      "type": "choice",
+      "prompt": "Как сказать 999?",
+      "options": [
+        "devetsto devedeset devet",
+        "devetsto devetnaest devet",
+        "devedeset devetsto devet"
+      ],
+      "answer": "devetsto devedeset devet",
+      "explanation": "Сотни, десятки, единицы: devetsto devedeset devet.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k73e02",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "rano",
+      "hint": "rano — рано",
+      "options": [
+        "рано",
+        "поздно",
+        "скоро"
+      ],
+      "answer": "рано",
+      "explanation": "rano — рано: budim se rano.",
+      "example": "Mačka jede rano ujutru. — Кошка ест рано утром."
+    },
+    {
+      "id": "k73e03",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "kasno",
+      "hint": "kasno — поздно",
+      "options": [
+        "поздно",
+        "рано",
+        "долго"
+      ],
+      "answer": "поздно",
+      "explanation": "kasno — поздно. Kasno je — уже поздно.",
+      "example": "Sada je kasno. — Сейчас поздно."
+    },
+    {
+      "id": "k73e04",
+      "type": "word_bank",
+      "prompt": "Я просыпаюсь рано, а брат поздно.",
+      "answer": "Budim se rano, a brat kasno.",
+      "bank": [
+        "kasno",
+        "brat",
+        "a",
+        "rano",
+        "se",
+        "budim"
+      ],
+      "explanation": "Второй раз budi se не повторяют: a brat kasno."
+    },
+    {
+      "id": "k73e05",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "uskoro",
+      "hint": "uskoro — скоро",
+      "options": [
+        "скоро",
+        "сразу",
+        "поздно"
+      ],
+      "answer": "скоро",
+      "explanation": "uskoro — скоро, в ближайшее время. А odmah — сразу, сейчас же.",
+      "example": "Uskoro će padati kiša. — Скоро пойдёт дождь."
+    },
+    {
+      "id": "k73e06",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "prije",
+      "hint": "prije — до, перед",
+      "options": [
+        "до, перед",
+        "после",
+        "около"
+      ],
+      "answer": "до, перед",
+      "explanation": "prije — до, перед: prije podne — до полудня, утром.",
+      "example": "Prije podne radim. — До полудня я работаю."
+    },
+    {
+      "id": "k73e07",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "poslije",
+      "hint": "poslije — после",
+      "options": [
+        "после",
+        "до, перед",
+        "скоро"
+      ],
+      "answer": "после",
+      "explanation": "poslije — после: poslije podne — после полудня, днём.",
+      "example": "Poslije podne spavam. — После полудня я сплю."
+    },
+    {
+      "id": "k73e08",
+      "type": "gaps",
+      "title": "prije или poslije",
+      "rows": [
+        {
+          "text": "Pijem kafu ___ podne.",
+          "answers": [
+            "prije"
+          ],
+          "ru": "Я пью кофе до полудня."
+        },
+        {
+          "text": "___ pet sati idem na more.",
+          "answers": [
+            "Poslije"
+          ],
+          "ru": "После пяти часов я иду на море."
+        },
+        {
+          "text": "Budim se ___ sedam sati.",
+          "answers": [
+            "prije"
+          ],
+          "ru": "Я просыпаюсь до семи часов."
+        }
+      ],
+      "decoys": [
+        "rano",
+        "kasno"
+      ],
+      "explanation": "prije — до: prije podne, prije sedam sati. poslije — после: poslije pet sati."
+    },
+    {
+      "id": "k73e09",
+      "type": "choice",
+      "prompt": "— Kad ćeš doći?\n— Uskoro, poslije četiri sata.\n\nКогда придёт друг?",
+      "options": [
+        "Скоро, после четырёх.",
+        "Утром, до четырёх.",
+        "Поздно вечером."
+      ],
+      "answer": "Скоро, после четырёх.",
+      "explanation": "uskoro — скоро, poslije četiri sata — после четырёх часов.",
+      "label": "Мини-диалог"
+    },
+    {
+      "id": "k73e10",
+      "type": "choice",
+      "prompt": "Одиннадцать вечера. Друг зовёт тебя гулять. Что скажешь?",
+      "options": [
+        "Kasno je!",
+        "Rano je!",
+        "Uskoro je!"
+      ],
+      "answer": "Kasno je!",
+      "explanation": "Kasno je — уже поздно.",
+      "label": "Что скажешь?"
+    },
+    {
+      "id": "k73e11",
+      "type": "choice",
+      "prompt": "Хочу эту бутылку вина. — ___ ovu flašu vina.",
+      "options": [
+        "Želim",
+        "Mislim",
+        "Želi"
+      ],
+      "answer": "Želim",
+      "explanation": "Хочу — želim: želim ovu flašu vina.",
+      "label": "Повторение"
+    },
+    {
+      "id": "k73e12",
+      "type": "word_bank",
+      "prompt": "Uskoro ću doći, poslije podne.",
+      "answer": "Скоро приду, после полудня.",
+      "bank": [
+        "полудня",
+        "после",
+        "приду",
+        "скоро"
+      ],
+      "explanation": "uskoro ću doći — скоро приду: ću и doći, как sjutra ću doći."
+    },
+    {
+      "id": "k73e13",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "milion",
+      "hint": "milion — миллион",
+      "options": [
+        "миллион",
+        "тысяча",
+        "миллиард"
+      ],
+      "answer": "миллион",
+      "explanation": "milion — миллион, мужской род: dva miliona, pet miliona.",
+      "example": "Krava košta milion dinara. — Корова стоит миллион динаров."
+    },
+    {
+      "id": "k73e14",
+      "type": "choice",
+      "label": "Новое выражение",
+      "prompt": "više od",
+      "hint": "više od — больше чем",
+      "options": [
+        "больше чем",
+        "меньше чем",
+        "около"
+      ],
+      "answer": "больше чем",
+      "explanation": "više od — больше чем: više od sto — больше ста.",
+      "example": "Ovdje ima više od sto mačaka. — Здесь больше ста кошек."
+    },
+    {
+      "id": "k73e15",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "oko",
+      "hint": "oko — около",
+      "options": [
+        "около",
+        "больше",
+        "ровно"
+      ],
+      "answer": "около",
+      "explanation": "oko — около, примерно: oko deset — около десяти.",
+      "example": "Pas ima oko deset godina. — Собаке около десяти лет."
+    },
+    {
+      "id": "k73e16",
+      "type": "choice",
+      "label": "Новое слово",
+      "prompt": "građanin",
+      "hint": "građanin — гражданин",
+      "options": [
+        "гражданин",
+        "горожанин",
+        "житель"
+      ],
+      "answer": "гражданин",
+      "explanation": "građanin — гражданин. Много: građani; после числа — građana: šesto hiljada građana.",
+      "example": "On je građanin Crne Gore. — Он гражданин Черногории."
+    },
+    {
+      "id": "k73e17",
+      "type": "gaps",
+      "title": "hiljada или hiljade",
+      "rows": [
+        {
+          "text": "dvije ___",
+          "answers": [
+            "hiljade"
+          ],
+          "ru": "две тысячи"
+        },
+        {
+          "text": "pet ___",
+          "answers": [
+            "hiljada"
+          ],
+          "ru": "пять тысяч"
+        },
+        {
+          "text": "trideset dvije ___",
+          "answers": [
+            "hiljade"
+          ],
+          "ru": "тридцать две тысячи"
+        },
+        {
+          "text": "šesto ___",
+          "answers": [
+            "hiljada"
+          ],
+          "ru": "шестьсот тысяч"
+        }
+      ],
+      "decoys": [
+        "hiljadu"
+      ],
+      "explanation": "hiljada — как žena: dvije hiljade, pet hiljada. Решает последнее слово числа: trideset dvije hiljade."
+    },
+    {
+      "id": "k73e18",
+      "type": "choice",
+      "prompt": "Как сказать 32 456?",
+      "options": [
+        "trideset dvije hiljade četiristo pedeset šest",
+        "trideset dva hiljada četiristo pedeset šest",
+        "trideset dvije hiljada četiristo pedeset šest"
+      ],
+      "answer": "trideset dvije hiljade četiristo pedeset šest",
+      "explanation": "hiljada женского рода: dvije, а не dva, и dvije hiljade, как dvije kornjače.",
+      "label": "Выбери верное"
+    },
+    {
+      "id": "k73e19",
+      "type": "choice",
+      "prompt": "Как сказать 387 241?",
+      "options": [
+        "trista osamdeset sedam hiljada dvjesta četrdeset jedan",
+        "trista osamdeset sedam hiljade dvjesta četrdeset jedan",
+        "tri sto osamdeset sedam hiljada dvjesta četrdeset jedan"
+      ],
+      "answer": "trista osamdeset sedam hiljada dvjesta četrdeset jedan",
+      "explanation": "sedam — значит hiljada, как sedam dana. Потом сотни, десятки, единицы.",
+      "label": "Выбери верное"
+    },
+    {
+      "id": "k73e20",
+      "type": "word_bank",
+      "prompt": "В Сербии живёт больше шести миллионов пятисот тысяч человек.",
+      "answer": "U Srbiji živi više od šest miliona petsto hiljada ljudi.",
+      "bank": [
+        "ljudi",
+        "hiljada",
+        "petsto",
+        "miliona",
+        "šest",
+        "od",
+        "više",
+        "živi",
+        "Srbiji",
+        "U"
+      ],
+      "explanation": "šest miliona — от пяти: miliona. petsto hiljada — тоже от пяти: hiljada."
+    },
+    {
+      "id": "k73e21",
+      "type": "word_bank",
+      "prompt": "В Черногории около шестисот тысяч граждан.",
+      "answer": "U Crnoj Gori ima oko šesto hiljada građana.",
+      "bank": [
+        "građana",
+        "hiljada",
+        "šesto",
+        "oko",
+        "ima",
+        "Gori",
+        "Crnoj",
+        "U"
+      ],
+      "byEar": true,
+      "explanation": "oko šesto hiljada građana — около шестисот тысяч граждан."
+    },
+    {
+      "id": "k73e22",
+      "type": "word_bank",
+      "prompt": "Ovdje živi oko dvije hiljade ljudi.",
+      "answer": "Здесь живёт около двух тысяч человек.",
+      "bank": [
+        "человек",
+        "тысяч",
+        "двух",
+        "около",
+        "живёт",
+        "здесь"
+      ],
+      "explanation": "dvije hiljade — две тысячи: hiljada как žena."
+    },
+    {
+      "id": "k73e23",
+      "type": "choice",
+      "prompt": "Koliko je milion i milion?",
+      "options": [
+        "dva miliona",
+        "dva milion",
+        "dvije hiljade"
+      ],
+      "answer": "dva miliona",
+      "explanation": "milion мужского рода: dva miliona, как dva brata.",
+      "label": "Сосчитай"
+    },
+    {
+      "id": "k73e24",
+      "type": "choice",
+      "prompt": "Думаю, уже поздно. — Mislim ___ je kasno.",
+      "options": [
+        "da",
+        "je",
+        "se"
+      ],
+      "answer": "da",
+      "explanation": "Думаю, что… — mislim da…",
+      "label": "Повторение"
+    },
+    {
+      "id": "k73e25",
+      "type": "speaking",
+      "phrase": "Budim se rano i pijem kafu prije osam sati.",
+      "translation": "Я просыпаюсь рано и пью кофе до восьми часов."
+    },
+    {
+      "id": "k73e26",
+      "type": "speaking",
+      "phrase": "U Srbiji živi više od šest miliona petsto hiljada ljudi.",
+      "translation": "В Сербии живёт больше шести миллионов пятисот тысяч человек."
+    },
+    {
+      "id": "k73e27",
+      "type": "repeat",
+      "phrase": "U Crnoj Gori ima oko šesto hiljada građana.",
+      "translation": "В Черногории около шестисот тысяч граждан."
+    }
+  ],
+  "words": [
+    {
+      "me": "rano",
+      "ru": "рано"
+    },
+    {
+      "me": "kasno",
+      "ru": "поздно"
+    },
+    {
+      "me": "uskoro",
+      "ru": "скоро"
+    },
+    {
+      "me": "prije",
+      "ru": "до, перед"
+    },
+    {
+      "me": "poslije",
+      "ru": "после"
+    },
+    {
+      "me": "milion",
+      "ru": "миллион"
+    },
+    {
+      "me": "više od",
+      "ru": "больше чем"
+    },
+    {
+      "me": "oko",
+      "ru": "около"
+    },
+    {
+      "me": "građanin",
+      "ru": "гражданин"
+    }
+  ]
+}
