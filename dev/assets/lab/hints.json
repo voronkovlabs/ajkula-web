@@ -8118,12 +8118,12 @@
  "k44e08": {
   "map": [
    {
-    "from": "Jeste li?",
+    "from": "Jeste li? Да",
     "to": "Jesmo.",
     "g": 4
    },
    {
-    "from": "",
+    "from": "Jeste li? Нет",
     "to": "Nismo.",
     "g": 4
    }
@@ -11534,12 +11534,12 @@
  "k53e13": {
   "map": [
    {
-    "from": "Hoćete li?",
+    "from": "Hoćete li? Да",
     "to": "Hoćemo.",
     "g": 4
    },
    {
-    "from": "",
+    "from": "Hoćete li? Нет",
     "to": "Nećemo.",
     "g": 4
    }
@@ -11549,12 +11549,12 @@
  "k53e14": {
   "map": [
    {
-    "from": "Hoćete li?",
+    "from": "Hoćete li? Да",
     "to": "Hoćemo.",
     "g": 4
    },
    {
-    "from": "",
+    "from": "Hoćete li? Нет",
     "to": "Nećemo.",
     "g": 4
    }
@@ -17551,7 +17551,7 @@
     "g": 4
    },
    {
-    "from": "",
+    "from": "1 раз",
     "to": "jedan put",
     "g": 4
    }
