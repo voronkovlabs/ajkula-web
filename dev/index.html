@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-  <head><meta name="robots" content="noindex"><meta name="build" content="59d239c6">
+  <head><meta name="robots" content="noindex"><meta name="build" content="e04cdff2">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <title>Ajkula: черногорский и сербский язык с нуля, бесплатно</title>
@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./bundle/index-C5T8-x2q.js"></script>
+    <script type="module" crossorigin src="./bundle/index-Df8VyG6j.js"></script>
     <link rel="stylesheet" crossorigin href="./bundle/index-Dz-qbYur.css">
   </head>
   <body>
@@ -35,5 +35,7 @@
       <p><a href="me/">Черногорский язык с нуля</a> · <a href="sr/">Сербский язык с нуля</a></p>
       <p>Для уроков нужен JavaScript: включи его в настройках браузера.</p>
     </noscript>
+    <!-- Before the app has loaded: src/app/install.ts. -->
+    <script>addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.installAsk = e })</script>
   </body>
 </html>
