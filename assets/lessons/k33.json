@@ -416,9 +416,12 @@
       ],
       "also": [
         "Nisam bila kod kuće juče uveče.",
-        "Uveče juče nisam bila kod kuće."
+        "Uveče juče nisam bila kod kuće.",
+        "Juče uveče nisam bio kod kuće.",
+        "Nisam bio kod kuće juče uveče.",
+        "Uveče juče nisam bio kod kuće."
       ],
-      "explanation": "«Вечером» в задании есть, поэтому uveče нужно: juče uveče — вчера вечером. Без него вышло бы просто «вчера меня не было дома»."
+      "explanation": "«Вечером» в задании есть, поэтому uveče нужно: juče uveče — вчера вечером. Без него вышло бы просто «вчера меня не было дома». Женщина скажет nisam bila, мужчина — nisam bio."
     },
     {
       "id": "k33e29",
