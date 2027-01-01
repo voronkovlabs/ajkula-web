@@ -16529,13 +16529,18 @@
  "k66e14": {
   "map": [
    {
-    "from": "smo",
-    "to": "vidjeli smo vas",
+    "from": "sam + ih",
+    "to": "sam ih",
     "g": 4
    },
    {
-    "from": "je",
-    "to": "vidio nas je",
+    "from": "ću + vas",
+    "to": "ću vas",
+    "g": 4
+   },
+   {
+    "from": "je + nas",
+    "to": "nas je",
     "g": 4
    }
   ],
@@ -16578,6 +16583,21 @@
   ],
   "marks": []
  },
+ "k66e18": {
+  "order": [
+   {
+    "w": "Roditelji"
+   },
+   {
+    "w": "nas",
+    "g": 4
+   },
+   {
+    "w": "čekaju"
+   }
+  ],
+  "marks": []
+ },
  "k66e19": {
   "order": [
    {
@@ -16608,17 +16628,27 @@
  "k66e21": {
   "map": [
    {
-    "from": "smo",
-    "to": "vidjeli smo vas",
+    "from": "sam + ih",
+    "to": "sam ih",
     "g": 4
    },
    {
-    "from": "je",
-    "to": "vidio nas je",
+    "from": "ću + vas",
+    "to": "ću vas",
+    "g": 4
+   },
+   {
+    "from": "je + nas",
+    "to": "nas je",
     "g": 4
    }
   ],
-  "marks": []
+  "marks": [
+   {
+    "w": "ih",
+    "g": 4
+   }
+  ]
  },
  "k66e22": {
   "map": [
