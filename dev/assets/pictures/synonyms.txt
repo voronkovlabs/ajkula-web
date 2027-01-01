@@ -2,6 +2,7 @@
 bela=beo
 bijel=beo
 bijela=beo
+buditi se=buditi
 cijena=cena
 cvet=cvijet
 deka=deda
